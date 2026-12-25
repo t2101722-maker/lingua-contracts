@@ -46,6 +46,14 @@ lib/
   contract.ts              contract generator (text, HTML, plain text)
 ```
 
+## Security
+
+- The MVP has no backend, no database and no accounts. It has no API keys or secrets to hide: there is nothing in this repository to steal.
+- Contract data stays in the user's browser (`localStorage`) and is never sent anywhere.
+- Security headers (CSP, frame protection, no-sniff, HSTS) are set in `next.config.ts`.
+- When payments and accounts are added: keep all secrets in hosting environment variables, never in the repository.
+- DDoS protection is done by the hosting or a CDN in front of the site, not by app code.
+
 ## Roadmap
 
 1. Payments (Stripe / local methods for the CIS and Kazakhstan) — Pro $29/mo, Business $49/mo.
