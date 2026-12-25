@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(99, 102, 241, 0.28), transparent 70%),
+    radial-gradient(40% 40% at 85% 20%, rgba(168, 85, 247, 0.18), transparent 70%);
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent;
+}
+
+/* Contract preview: white paper */
+.paper {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Print: show only the contract preview */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #contract-print,
+  #contract-print * {
+    visibility: visible;
+  }
+
+  #contract-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}

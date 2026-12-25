@@ -20,6 +20,11 @@ npm run dev
 
 Open http://localhost:3000 — you will be redirected to `/ru`.
 
+Pages:
+
+- `/ru`, `/en`, `/kk` — landing page (hero, problem, features, steps, pricing, FAQ)
+- `/ru/builder`, `/en/builder`, `/kk/builder` — contract builder
+
 ## Project structure
 
 ```
