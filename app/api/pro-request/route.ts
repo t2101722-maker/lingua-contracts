@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { clean, cleanLocale } from "@/lib/validate";
+import { rateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -13,6 +14,11 @@ export async function POST(req: Request) {
   }
 
   try {
+    const ip = req.headers.get("x-forwarded-for") ?? "local";
+    if (!rateLimit(`pro-request:${ip}`, 10, 60_000)) {
+      return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+    }
+
     const body = (await req.json().catch(() => null)) as
       | { email?: unknown; locale?: unknown }
       | null;

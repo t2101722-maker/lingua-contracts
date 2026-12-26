@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { hashPassword, startSession } from "@/lib/auth";
 import { rateLimit } from "@/lib/rateLimit";
+import { passwordProblem } from "@/lib/password";
 
 export const runtime = "nodejs";
 
@@ -28,8 +29,12 @@ export async function POST(req: Request) {
     if (!EMAIL_RE.test(email) || email.length > 254) {
       return NextResponse.json({ error: "invalid_email" }, { status: 400 });
     }
-    if (password.length < 8 || password.length > 200) {
-      return NextResponse.json({ error: "weak_password" }, { status: 400 });
+    const problem = passwordProblem(password, email);
+    if (problem) {
+      return NextResponse.json(
+        { error: "weak_password", reason: problem },
+        { status: 400 }
+      );
     }
 
     await ensureSchema();

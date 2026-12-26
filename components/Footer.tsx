@@ -58,6 +58,16 @@ export default function Footer({
                   {d.nav.how}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/privacy`} className="hover:text-ink">
+                  {d.footer.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/terms`} className="hover:text-ink">
+                  {d.footer.terms}
+                </Link>
+              </li>
             </ul>
           </div>
 

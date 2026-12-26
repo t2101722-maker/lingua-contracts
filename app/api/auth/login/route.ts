@@ -21,7 +21,11 @@ export async function POST(req: Request) {
     if (!email || !password) {
       return NextResponse.json({ error: "invalid_input" }, { status: 400 });
     }
-    if (!rateLimit(`login:${email}`, 10, 60_000)) {
+    const ip = req.headers.get("x-forwarded-for") ?? "local";
+    if (
+      !rateLimit(`login-ip:${ip}`, 30, 60_000) ||
+      !rateLimit(`login:${email}`, 10, 60_000)
+    ) {
       return NextResponse.json({ error: "rate_limited" }, { status: 429 });
     }
 

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { htmlLangAttr, isLocale, locales, meta } from "@/lib/i18n";
+import CookieNotice from "@/components/CookieNotice";
+import { getDict, htmlLangAttr, isLocale, locales, meta } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -28,5 +29,16 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  return <div lang={htmlLangAttr(locale)}>{children}</div>;
+  const d = getDict(locale);
+  return (
+    <div lang={htmlLangAttr(locale)}>
+      {children}
+      <CookieNotice
+        locale={locale}
+        text={d.cookie.text}
+        linkLabel={d.cookie.link}
+        accept={d.cookie.accept}
+      />
+    </div>
+  );
 }

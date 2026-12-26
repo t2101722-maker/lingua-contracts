@@ -64,7 +64,14 @@ export type Dict = {
   };
   faq: { title: string; items: QA[] };
   cta: { title: string; text: string; button: string };
-  footer: { tagline: string; rights: string; note: string };
+  footer: {
+    tagline: string;
+    rights: string;
+    note: string;
+    privacy: string;
+    terms: string;
+  };
+  cookie: { text: string; link: string; accept: string };
   account: {
     loginTitle: string;
     loginSubtitle: string;
@@ -77,6 +84,10 @@ export type Dict = {
     password: string;
     passwordPh: string;
     passwordHint: string;
+    agreePrefix: string;
+    agreeTerms: string;
+    agreeAnd: string;
+    agreePrivacy: string;
     submitLogin: string;
     submitRegister: string;
     submitting: string;
@@ -118,6 +129,12 @@ export type Dict = {
     saveError: string;
     loginToSave: string;
     login: string;
+    deleteAccountTitle: string;
+    deleteAccountText: string;
+    deleteAccountButton: string;
+    deleteAccountConfirm: string;
+    deleteAccountCancel: string;
+    deleteAccountWorking: string;
   };
   invoice: {
     navLabel: string;
@@ -406,6 +423,13 @@ const en: Dict = {
     tagline: "Multilingual contracts for freelancers in the CIS and Kazakhstan.",
     rights: "All rights reserved.",
     note: "Accounts, contract history and invoices are live.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+  },
+  cookie: {
+    text: "We use only necessary cookies to keep you signed in. No ads or trackers.",
+    link: "Details",
+    accept: "Accept",
   },
   account: {
     loginTitle: "Sign in to your account",
@@ -419,12 +443,18 @@ const en: Dict = {
     emailPh: "you@example.com",
     password: "Password",
     passwordPh: "At least 8 characters",
-    passwordHint: "At least 8 characters",
+    passwordHint:
+      "8+ characters: letters plus digits or symbols. Not 12345678 or qwerty.",
+    agreePrefix: "By creating an account you accept the",
+    agreeTerms: "Terms of Service",
+    agreeAnd: "and",
+    agreePrivacy: "Privacy Policy",
     submitLogin: "Sign in",
     submitRegister: "Create account",
     submitting: "Please wait...",
     errorInvalidEmail: "Enter a valid email.",
-    errorWeakPassword: "Password must be at least 8 characters.",
+    errorWeakPassword:
+      "Password is too simple. Use 8+ characters with letters and digits or symbols. Avoid 12345678, qwerty and repeats.",
     errorEmailTaken: "This email is already registered. Try to sign in.",
     errorBadCredentials: "Wrong email or password.",
     errorRateLimited: "Too many attempts. Wait a minute and try again.",
@@ -461,6 +491,13 @@ const en: Dict = {
     saveError: "Could not save. Try again.",
     loginToSave: "Sign in to save to your account:",
     login: "Sign in",
+    deleteAccountTitle: "Delete account",
+    deleteAccountText:
+      "This removes your account, contracts, invoices and sessions at once. This cannot be undone.",
+    deleteAccountButton: "Delete account",
+    deleteAccountConfirm: "Delete forever",
+    deleteAccountCancel: "Cancel",
+    deleteAccountWorking: "Deleting...",
   },
   invoice: {
     navLabel: "Invoices",
@@ -755,6 +792,13 @@ const ru: Dict = {
     tagline: "Многоязычные контракты для фрилансеров СНГ и Казахстана.",
     rights: "Все права защищены.",
     note: "Аккаунты, история контрактов и счета уже работают.",
+    privacy: "Политика конфиденциальности",
+    terms: "Условия использования",
+  },
+  cookie: {
+    text: "Мы используем только необходимые cookie, чтобы вы оставались в аккаунте. Без рекламы и трекеров.",
+    link: "Подробнее",
+    accept: "Принять",
   },
   account: {
     loginTitle: "Вход в кабинет",
@@ -768,12 +812,18 @@ const ru: Dict = {
     emailPh: "you@example.com",
     password: "Пароль",
     passwordPh: "Минимум 8 символов",
-    passwordHint: "Минимум 8 символов",
+    passwordHint:
+      "8+ символов: буквы и цифры или символы. Не 12345678 и не qwerty.",
+    agreePrefix: "Создавая аккаунт, вы принимаете",
+    agreeTerms: "Условия использования",
+    agreeAnd: "и",
+    agreePrivacy: "Политику конфиденциальности",
     submitLogin: "Войти",
     submitRegister: "Создать аккаунт",
     submitting: "Подождите...",
     errorInvalidEmail: "Введите правильный email.",
-    errorWeakPassword: "Пароль должен быть не короче 8 символов.",
+    errorWeakPassword:
+      "Пароль слишком простой. Нужно минимум 8 символов: буквы и цифры или символы. Не подходят 12345678, qwerty, повторы и последовательности.",
     errorEmailTaken: "Этот email уже зарегистрирован. Попробуйте войти.",
     errorBadCredentials: "Неверный email или пароль.",
     errorRateLimited: "Слишком много попыток. Подождите минуту и попробуйте снова.",
@@ -810,6 +860,13 @@ const ru: Dict = {
     saveError: "Не удалось сохранить. Попробуйте ещё раз.",
     loginToSave: "Войдите, чтобы сохранять в кабинете:",
     login: "Войти",
+    deleteAccountTitle: "Удалить аккаунт",
+    deleteAccountText:
+      "Аккаунт, контракты, счета и сессии удалятся сразу. Отменить это будет нельзя.",
+    deleteAccountButton: "Удалить аккаунт",
+    deleteAccountConfirm: "Удалить навсегда",
+    deleteAccountCancel: "Отмена",
+    deleteAccountWorking: "Удаляем...",
   },
   invoice: {
     navLabel: "Счета",
@@ -1105,6 +1162,13 @@ const kk: Dict = {
     tagline: "ТМД және Қазақстан фрилансерлері үшін көптілді шартномалар.",
     rights: "Барлық құқықтар қорғалған.",
     note: "Аккаунттар, шартнома тарихы және шоттар жұмыс істейді.",
+    privacy: "Құпиялылық саясаты",
+    terms: "Пайдалану шарттары",
+  },
+  cookie: {
+    text: "Аккаунтта қалуыңыз үшін тек қажетті cookie қолданамыз. Жарнама мен трекерлер жоқ.",
+    link: "Толығырақ",
+    accept: "Қабылдау",
   },
   account: {
     loginTitle: "Кабинетке кіру",
@@ -1118,12 +1182,18 @@ const kk: Dict = {
     emailPh: "you@example.com",
     password: "Құпиясөз",
     passwordPh: "Кемінде 8 таңба",
-    passwordHint: "Кемінде 8 таңба",
+    passwordHint:
+      "8+ таңба: әріптер мен цифрлар немесе таңбалар. 12345678 немесе qwerty емес.",
+    agreePrefix: "Аккаунт жасай отырып, сіз",
+    agreeTerms: "Пайдалану шарттарын",
+    agreeAnd: "және",
+    agreePrivacy: "Құпиялылық саясатын",
     submitLogin: "Кіру",
     submitRegister: "Аккаунт жасау",
     submitting: "Күте тұрыңыз...",
     errorInvalidEmail: "Дұрыс email енгізіңіз.",
-    errorWeakPassword: "Құпиясөз кемінде 8 таңба болуы керек.",
+    errorWeakPassword:
+      "Құпиясөз тым қарапайым. Кемінде 8 таңба: әріптер мен цифрлар немесе таңбалар керек. 12345678, qwerty, қайталаулар мен реттіліктер жарамайды.",
     errorEmailTaken: "Бұл email тіркелген. Кіруге тырысыңыз.",
     errorBadCredentials: "Email немесе құпиясөз қате.",
     errorRateLimited: "Әрекет тым көп. Бір минут күтіп, қайталаңыз.",
@@ -1160,6 +1230,13 @@ const kk: Dict = {
     saveError: "Сақтау мүмкін болмады. Қайталаңыз.",
     loginToSave: "Кабинетте сақтау үшін кіріңіз:",
     login: "Кіру",
+    deleteAccountTitle: "Аккаунтты жою",
+    deleteAccountText:
+      "Аккаунт, шартномалар, шоттар және сессиялар бірден жойылады. Бұны қайтару мүмкін емес.",
+    deleteAccountButton: "Аккаунтты жою",
+    deleteAccountConfirm: "Мүлдем жою",
+    deleteAccountCancel: "Болдырмау",
+    deleteAccountWorking: "Жойылуда...",
   },
   invoice: {
     navLabel: "Шот-фактуралар",

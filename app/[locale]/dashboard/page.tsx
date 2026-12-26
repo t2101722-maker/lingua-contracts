@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LogoutButton from "@/components/LogoutButton";
 import DeleteButton from "@/components/DeleteButton";
+import DeleteAccountButton from "@/components/DeleteAccountButton";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
@@ -285,6 +286,20 @@ export default async function DashboardPage({
               </ul>
             )}
           </section>
+
+          <DeleteAccountButton
+            locale={locale}
+            title={t.deleteAccountTitle}
+            text={t.deleteAccountText}
+            button={t.deleteAccountButton}
+            confirm={t.deleteAccountConfirm}
+            cancel={t.deleteAccountCancel}
+            passwordLabel={t.password}
+            working={t.deleteAccountWorking}
+            wrongPassword={t.errorBadCredentials}
+            tooMany={t.errorRateLimited}
+            failed={t.errorGeneric}
+          />
         </div>
       </main>
       <Footer d={d} locale={locale} />

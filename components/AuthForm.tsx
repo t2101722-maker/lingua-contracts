@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { getDict, type Locale } from "@/lib/i18n";
 
 type Mode = "login" | "register";
@@ -151,6 +152,25 @@ export default function AuthForm({ locale }: { locale: Locale }) {
                 ? t.submitLogin
                 : t.submitRegister}
           </button>
+          {!isLogin && (
+            <p className="text-xs leading-5 text-ink-faint">
+              {t.agreePrefix}{" "}
+              <Link
+                href={`/${locale}/terms`}
+                className="text-ink-soft underline underline-offset-2 hover:text-ink"
+              >
+                {t.agreeTerms}
+              </Link>{" "}
+              {t.agreeAnd}{" "}
+              <Link
+                href={`/${locale}/privacy`}
+                className="text-ink-soft underline underline-offset-2 hover:text-ink"
+              >
+                {t.agreePrivacy}
+              </Link>
+              .
+            </p>
+          )}
         </form>
       </div>
     </div>
