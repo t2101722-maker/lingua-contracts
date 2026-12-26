@@ -37,9 +37,14 @@ async function createSchema(): Promise<void> {
       email text UNIQUE NOT NULL,
       password_hash text NOT NULL,
       plan text NOT NULL DEFAULT 'free',
+      contracts_created integer NOT NULL DEFAULT 0,
+      invoices_created integer NOT NULL DEFAULT 0,
       created_at timestamptz NOT NULL DEFAULT now()
     )
   `;
+  // Lifetime counters for the Free plan limit: deleting a record does not free a place.
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS contracts_created integer NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS invoices_created integer NOT NULL DEFAULT 0`;
 
   await sql`
     CREATE TABLE IF NOT EXISTS sessions (

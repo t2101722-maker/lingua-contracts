@@ -9,6 +9,8 @@ export type SessionUser = {
   id: string;
   email: string;
   plan: string;
+  contractsCreated: number;
+  invoicesCreated: number;
   createdAt?: string;
 };
 
@@ -84,7 +86,9 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     await ensureSchema();
     const sql = getDb();
     const rows = await sql`
-      SELECT u.id::text AS id, u.email, u.plan, u.created_at AS "createdAt"
+      SELECT u.id::text AS id, u.email, u.plan,
+             u.contracts_created AS "contractsCreated", u.invoices_created AS "invoicesCreated",
+             u.created_at AS "createdAt"
       FROM sessions s
       JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ${hashToken(token)} AND s.expires_at > now()

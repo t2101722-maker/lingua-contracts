@@ -336,7 +336,7 @@ const en: Dict = {
         period: "forever",
         desc: "To try the builder",
         features: [
-          "Up to 3 saved contracts and 3 saved invoices",
+          "3 saved contracts and 3 saved invoices in total",
           "All 3 languages",
           "Download as file, print or save as PDF",
           "Builder works without registration",
@@ -479,7 +479,7 @@ const en: Dict = {
     loginToSave: "Sign in to save to your account:",
     login: "Sign in",
     planLimit:
-      "The Free plan keeps up to 3 saved contracts and 3 invoices. Pro removes this limit.",
+      "The Free plan includes 3 contracts and 3 invoices per account in total. Pro removes this limit.",
     seePro: "See Pro",
     deleteAccountTitle: "Delete account",
     deleteAccountText:
@@ -693,7 +693,7 @@ const ru: Dict = {
         period: "навсегда",
         desc: "Чтобы попробовать конструктор",
         features: [
-          "До 3 сохранённых контрактов и 3 счетов",
+          "3 сохранённых контракта и 3 счёта всего",
           "Все 3 языка",
           "Скачивание файлом, печать и PDF",
           "Конструктор без регистрации",
@@ -836,7 +836,7 @@ const ru: Dict = {
     loginToSave: "Войдите, чтобы сохранять в кабинете:",
     login: "Войти",
     planLimit:
-      "На бесплатном тарифе хранится до 3 контрактов и 3 счетов. Pro снимает это ограничение.",
+      "На бесплатном тарифе — 3 контракта и 3 счёта на аккаунт всего. Pro снимает это ограничение.",
     seePro: "Перейти к Pro",
     deleteAccountTitle: "Удалить аккаунт",
     deleteAccountText:
@@ -1051,7 +1051,7 @@ const kk: Dict = {
         period: "мәңгі",
         desc: "Құрастырушыны сынау үшін",
         features: [
-          "Тарихта 3 шартнома және 3 шот",
+          "Тарихта барлығы 3 шартнома және 3 шот",
           "Барлық 3 тіл",
           "Файл етіп жүктеу, басып шығару және PDF",
           "Құрастырушы тіркелусіз",
@@ -1194,7 +1194,7 @@ const kk: Dict = {
     loginToSave: "Кабинетте сақтау үшін кіріңіз:",
     login: "Кіру",
     planLimit:
-      "Тегін тарифте 3 шартнома және 3 шот сақталады. Pro бұл шектеуді алып тастайды.",
+      "Тегін тарифте аккаунтқа барлығы 3 шартнома және 3 шот беріледі. Pro бұл шектеуді алып тастайды.",
     seePro: "Pro-ға өту",
     deleteAccountTitle: "Аккаунтты жою",
     deleteAccountText:

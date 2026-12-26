@@ -363,6 +363,7 @@ const termsRu: LegalDoc = {
       heading: "4. Бесплатный тариф и Pro",
       paragraphs: [
         "Базовые функции бесплатны. Тариф Pro стоит 12 долларов США в месяц и подключается после заявки; состав функций может расширяться. Цену и условия Pro мы можем изменить, заранее сообщив об этом на сайте.",
+        "На бесплатном тарифе можно создать 3 контракта и 3 счёта на аккаунт. Удаление записи не возвращает место в лимите. Pro снимает это ограничение.",
         "Когда появится онлайн-оплата, условия оплаты и возврата будут опубликованы на этой странице.",
       ],
     },
@@ -443,6 +444,7 @@ const termsEn: LegalDoc = {
       heading: "4. Free plan and Pro",
       paragraphs: [
         "Core features are free. The Pro plan costs 12 US dollars per month and is enabled after a request; its feature set may grow. We may change the Pro price and terms, with notice on the site.",
+        "The Free plan lets you create 3 contracts and 3 invoices per account. Deleting a record does not free a place in the limit. Pro removes this limit.",
         "When online payment is added, payment and refund terms will be published on this page.",
       ],
     },
@@ -523,6 +525,7 @@ const termsKk: LegalDoc = {
       heading: "4. Тегін тариф және Pro",
       paragraphs: [
         "Негізгі мүмкіндіктер тегін. Pro тарифі айына 12 АҚШ доллары тұрады және өтінімнен кейін қосылады; мүмкіндіктері кеңеюі мүмкін. Pro бағасы мен шарттарын өзгертуіміз мүмкін, алдын ала сайтта хабарлаймыз.",
+        "Тегін тарифте аккаунтқа 3 шартнома және 3 шот жасауға болады. Жазбаны жою шектеудегі орынды босатпайды. Pro бұл шектеуді алып тастайды.",
         "Онлайн төлем қосылғанда, төлем және қайтару шарттары осы бетте жарияланады.",
       ],
     },

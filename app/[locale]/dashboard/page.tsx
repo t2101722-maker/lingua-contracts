@@ -108,10 +108,13 @@ export default async function DashboardPage({
   }
 
   const pro = isPro(user.plan);
+  // Free limits count all documents ever created, not only the saved ones.
+  const contractsUsed = user.contractsCreated ?? 0;
+  const invoicesUsed = user.invoicesCreated ?? 0;
   const limitReached =
     !pro &&
-    (contracts.length >= FREE_LIMITS.contracts ||
-      invoices.length >= FREE_LIMITS.invoices);
+    (contractsUsed >= FREE_LIMITS.contracts ||
+      invoicesUsed >= FREE_LIMITS.invoices);
 
   const statusLabel: Record<string, string> = {
     draft: t.statusDraft,
@@ -175,7 +178,7 @@ export default async function DashboardPage({
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
                 {t.contractsTitle}
                 <span className="ml-2 text-sm font-normal text-ink-faint">
-                  {contracts.length}
+                  {contractsUsed}
                   {pro ? "" : ` / ${FREE_LIMITS.contracts}`}
                 </span>
               </h2>
@@ -240,7 +243,7 @@ export default async function DashboardPage({
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">
                 {t.invoicesTitle}
                 <span className="ml-2 text-sm font-normal text-ink-faint">
-                  {invoices.length}
+                  {invoicesUsed}
                   {pro ? "" : ` / ${FREE_LIMITS.invoices}`}
                 </span>
               </h2>
