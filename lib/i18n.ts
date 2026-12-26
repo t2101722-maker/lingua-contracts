@@ -248,7 +248,7 @@ const en: Dict = {
     stats: [
       ["3", "languages in one document"],
       ["2 min", "to get a ready contract"],
-      ["$29", "per month for Pro"],
+      ["$12", "per month for Pro"],
     ],
     mockTitle: "SERVICE AGREEMENT",
     mockLines: [
@@ -345,7 +345,7 @@ const en: Dict = {
       },
       {
         name: "Pro",
-        price: "$29",
+        price: "$12",
         period: "per month",
         desc: "For an active freelancer",
         features: [
@@ -605,7 +605,7 @@ const ru: Dict = {
     stats: [
       ["3", "языка в одном документе"],
       ["2 мин", "до готового контракта"],
-      ["$29", "в месяц за Pro"],
+      ["$12", "в месяц за Pro"],
     ],
     mockTitle: "ДОГОВОР ОКАЗАНИЯ УСЛУГ",
     mockLines: [
@@ -702,7 +702,7 @@ const ru: Dict = {
       },
       {
         name: "Pro",
-        price: "$29",
+        price: "$12",
         period: "в месяц",
         desc: "Для активного фрилансера",
         features: [
@@ -963,7 +963,7 @@ const kk: Dict = {
     stats: [
       ["3", "бір құжаттағы тіл"],
       ["2 мин", "дайын шартномаға дейін"],
-      ["$29", "Pro тарифі үшін айына"],
+      ["$12", "Pro тарифі үшін айына"],
     ],
     mockTitle: "ҚЫЗМЕТ КӨРСЕТУ ШАРТЫ",
     mockLines: [
@@ -1060,7 +1060,7 @@ const kk: Dict = {
       },
       {
         name: "Pro",
-        price: "$29",
+        price: "$12",
         period: "айына",
         desc: "Белсенді фрилансер үшін",
         features: [

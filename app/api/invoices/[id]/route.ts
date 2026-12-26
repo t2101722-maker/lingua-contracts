@@ -62,11 +62,15 @@ export async function PUT(req: Request, { params }: Ctx) {
     await ensureSchema();
     const sql = getDb();
     const total = invoiceTotal(input);
+    // Dates are required by the table: fall back to today when a field is empty.
+    const today = new Date().toISOString().slice(0, 10);
+    const issueDate = input.issueDate || today;
+    const dueDate = input.dueDate || issueDate;
     const rows = await sql`
       UPDATE invoices
       SET number = ${input.number}, locale = ${locale}, client_name = ${input.clientName},
           currency = ${input.currency}, total = ${total}, status = ${input.status},
-          issue_date = ${input.issueDate || null}, due_date = ${input.dueDate || null},
+          issue_date = ${issueDate}, due_date = ${dueDate},
           data = ${JSON.stringify(input)}::jsonb, updated_at = now()
       WHERE id = ${id} AND user_id = ${user.id}
       RETURNING id::text AS id, number, updated_at AS "updatedAt"

@@ -86,6 +86,6 @@ Set it in Vercel → Project → Settings → Environment Variables (Production 
 
 ## Roadmap
 
-1. Payments (Stripe / local methods for the CIS and Kazakhstan) — Pro $29/mo. Free plan keeps up to 3 contracts and 3 invoices.
+1. Payments (Stripe / local methods for the CIS and Kazakhstan) — Pro $12/mo. Free plan keeps up to 3 contracts and 3 invoices.
 2. Custom domain.
 3. Email templates and referral program.

@@ -37,10 +37,14 @@ export async function POST(req: Request) {
     }
 
     const total = invoiceTotal(input);
+    // Dates are required by the table: fall back to today when a field is empty.
+    const today = new Date().toISOString().slice(0, 10);
+    const issueDate = input.issueDate || today;
+    const dueDate = input.dueDate || issueDate;
     const rows = await sql`
       INSERT INTO invoices (user_id, number, locale, client_name, currency, total, status, issue_date, due_date, data)
       VALUES (${user.id}, ${input.number}, ${locale}, ${input.clientName}, ${input.currency},
-              ${total}, ${input.status}, ${input.issueDate || null}, ${input.dueDate || null},
+              ${total}, ${input.status}, ${issueDate}, ${dueDate},
               ${JSON.stringify(input)}::jsonb)
       RETURNING id::text AS id, number, created_at AS "createdAt"
     `;

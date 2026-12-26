@@ -42,6 +42,8 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "bad_credentials" }, { status: 403 });
     }
 
+    // Remove Pro requests tied to this email, as the Privacy Policy says.
+    await sql`DELETE FROM pro_requests WHERE email = ${user.email}`;
     // Sessions, contracts and invoices are removed by ON DELETE CASCADE.
     await sql`DELETE FROM users WHERE id = ${user.id}`;
     await endSession();

@@ -62,6 +62,7 @@ const privacyRu: LegalDoc = {
       paragraphs: [
         "Данные аккаунтов, контрактов и счетов хранятся в базе данных Neon (PostgreSQL). Серверы базы находятся в США (Amazon Web Services, регион Огайо).",
         "Сайт размещён на Vercel. Соединение идёт по HTTPS. Доступ к базе есть только у владельца Сервиса по секретному ключу. Пароли хешируются, сессии хранятся в виде хеша токена.",
+        `Сервисом управляет его владелец — физическое лицо. База и хостинг находятся в США, поэтому ваши данные передаются за пределы Казахстана. Создавая аккаунт, вы даёте согласие на эту передачу: без неё Сервис не может работать. Отозвать согласие можно, удалив аккаунт или написав на ${CONTACT_EMAIL}.`,
       ],
     },
     {
@@ -161,6 +162,7 @@ const privacyEn: LegalDoc = {
       paragraphs: [
         "Account, contract and invoice data is stored in a Neon (PostgreSQL) database. The database servers are in the USA (Amazon Web Services, Ohio region).",
         "The site is hosted on Vercel. Traffic goes over HTTPS. Only the Service owner has access to the database, through a secret key. Passwords are hashed; sessions are stored as a hashed token.",
+        `The Service is run by its owner, an individual. The database and hosting are in the USA, so your data is transferred outside Kazakhstan. By creating an account you consent to this transfer: the Service cannot work without it. You can withdraw consent by deleting your account or writing to ${CONTACT_EMAIL}.`,
       ],
     },
     {
@@ -260,6 +262,7 @@ const privacyKk: LegalDoc = {
       paragraphs: [
         "Аккаунт, шартнома және шот деректері Neon (PostgreSQL) базасында сақталады. База серверлері АҚШ-та (Amazon Web Services, Огайо аймағы).",
         "Сайт Vercel-де орналасқан. Байланыс HTTPS арқылы жүреді. Базаға қолжетімділік тек Сервис иесінде, құпия кілт арқылы. Құпиясөздер хештеледі, сессиялар токен хеші түрінде сақталады.",
+        `Сервисті оның иесі — жеке тұлға басқарады. База мен хостинг АҚШ-та орналасқан, сондықтан деректеріңіз Қазақстаннан тысқары беріледі. Аккаунт жасау арқылы сіз бұл берілімге келісесіз: онсыз Сервис жұмыс істей алмайды. Келісімді аккаунтты жою арқылы немесе ${CONTACT_EMAIL} мекенжайына жазып қайтарып алуға болады.`,
       ],
     },
     {
@@ -359,7 +362,7 @@ const termsRu: LegalDoc = {
     {
       heading: "4. Бесплатный тариф и Pro",
       paragraphs: [
-        "Базовые функции бесплатны. Тариф Pro стоит 29 долларов США в месяц и подключается после заявки; состав функций может расширяться. Цену и условия Pro мы можем изменить, заранее сообщив об этом на сайте.",
+        "Базовые функции бесплатны. Тариф Pro стоит 12 долларов США в месяц и подключается после заявки; состав функций может расширяться. Цену и условия Pro мы можем изменить, заранее сообщив об этом на сайте.",
         "Когда появится онлайн-оплата, условия оплаты и возврата будут опубликованы на этой странице.",
       ],
     },
@@ -439,7 +442,7 @@ const termsEn: LegalDoc = {
     {
       heading: "4. Free plan and Pro",
       paragraphs: [
-        "Core features are free. The Pro plan costs 29 US dollars per month and is enabled after a request; its feature set may grow. We may change the Pro price and terms, with notice on the site.",
+        "Core features are free. The Pro plan costs 12 US dollars per month and is enabled after a request; its feature set may grow. We may change the Pro price and terms, with notice on the site.",
         "When online payment is added, payment and refund terms will be published on this page.",
       ],
     },
@@ -519,7 +522,7 @@ const termsKk: LegalDoc = {
     {
       heading: "4. Тегін тариф және Pro",
       paragraphs: [
-        "Негізгі мүмкіндіктер тегін. Pro тарифі айына 29 АҚШ доллары тұрады және өтінімнен кейін қосылады; мүмкіндіктері кеңеюі мүмкін. Pro бағасы мен шарттарын өзгертуіміз мүмкін, алдын ала сайтта хабарлаймыз.",
+        "Негізгі мүмкіндіктер тегін. Pro тарифі айына 12 АҚШ доллары тұрады және өтінімнен кейін қосылады; мүмкіндіктері кеңеюі мүмкін. Pro бағасы мен шарттарын өзгертуіміз мүмкін, алдын ала сайтта хабарлаймыз.",
         "Онлайн төлем қосылғанда, төлем және қайтару шарттары осы бетте жарияланады.",
       ],
     },
