@@ -16,6 +16,10 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   // The browser must not guess file types.
   { key: "X-Content-Type-Options", value: "nosniff" },
+  // Isolate this site from windows opened by other sites.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Other sites cannot embed our files as resources.
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   // Do not send the full address to other sites.
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // The site does not need camera, microphone or location.

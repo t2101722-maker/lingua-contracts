@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { contractNumber, type ContractInput } from "@/lib/contract";
 import { cleanContractInput, cleanLocale } from "@/lib/validate";
 import { FREE_LIMITS } from "@/lib/plans";
+import { sameOrigin } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -36,6 +37,9 @@ export async function GET() {
 export async function POST(req: Request) {
   if (!dbConfigured()) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
+  }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

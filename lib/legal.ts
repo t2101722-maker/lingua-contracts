@@ -45,6 +45,7 @@ const privacyRu: LegalDoc = {
         "Данные контрактов и счетов, которые вы вводите: имена, реквизиты, суммы, описание работ, даты.",
         "Технические данные: IP-адрес и время запросов — нужны для защиты от спама и подбора паролей.",
         "Случайный идентификатор сессии в защищённой cookie — чтобы вы оставались в аккаунте.",
+        "Если вы входите через Google, GitHub или Яндекс — подтверждённый email, имя и фото профиля. Пароль от этих сервисов мы не получаем.",
       ],
     },
     {
@@ -89,6 +90,7 @@ const privacyRu: LegalDoc = {
       paragraphs: [
         "Данные хранятся, пока существует ваш аккаунт. В кабинете есть кнопка «Удалить аккаунт»: после ввода пароля аккаунт, все контракты, счета, сессии и заявки, привязанные к аккаунту, удаляются сразу и безвозвратно.",
         "Cookie и черновики в браузере можно удалить в настройках браузера в любой момент.",
+        "Для аккаунтов без пароля (вход через Google, GitHub или Яндекс) удаление подтверждается словом DELETE.",
       ],
     },
     {
@@ -102,7 +104,10 @@ const privacyRu: LegalDoc = {
     {
       heading: "9. Безопасность",
       paragraphs: [
-        "Мы ограничиваем число попыток входа и регистрации, не принимаем простые пароли (например, 12345678 или qwerty), проверяем вход по сессии в защищённой cookie и передаём данные в базу только параметрами запроса, что защищает от SQL-инъекций. Дополнительно включены заголовки безопасности (запрет встраивания сайта в чужие рамки, строгий источник ресурсов, HTTPS).",
+        "Мы ограничиваем число попыток входа, регистрации, смены пароля и заявок. Счётчики хранятся в базе, поэтому ограничение работает на всех серверах. Пароль хранится только как хеш scrypt со случайной солью, сессия — как хеш случайного токена в защищённой cookie (httpOnly, SameSite, Secure).",
+        "Каждый запрос к контракту или счёту проверяет, что запись принадлежит вашему аккаунту. Запросы на изменение данных принимаются только с этого сайта. В кабинете можно сменить пароль (после этого другие устройства выходят) и выйти на всех устройствах.",
+        "Данные попадают в базу только параметрами запроса, что защищает от SQL-инъекций. Включены заголовки безопасности (запрет встраивания сайта в чужие рамки, строгий источник ресурсов, HTTPS).",
+        "Если произойдёт утечка данных, мы сообщим затронутым пользователям на email и опишем, что произошло и какие меры приняты.",
       ],
     },
     {
@@ -145,6 +150,7 @@ const privacyEn: LegalDoc = {
         "Contract and invoice data you enter: names, details, amounts, work description, dates.",
         "Technical data: IP address and request time — used to stop spam and password guessing.",
         "A random session identifier in a secure cookie — to keep you signed in.",
+        "If you sign in with Google, GitHub or Yandex — a verified email, name and profile photo. We never receive the password for those services.",
       ],
     },
     {
@@ -189,6 +195,7 @@ const privacyEn: LegalDoc = {
       paragraphs: [
         "Data is kept while your account exists. The account page has a “Delete account” button: after you enter your password, the account, all contracts, invoices and sessions are deleted at once and cannot be restored.",
         "You can clear cookies and drafts in your browser settings at any time.",
+        "For accounts without a password (Google, GitHub or Yandex sign-in), deletion is confirmed by typing DELETE.",
       ],
     },
     {
@@ -202,7 +209,10 @@ const privacyEn: LegalDoc = {
     {
       heading: "9. Security",
       paragraphs: [
-        "We limit sign-in and sign-up attempts, reject simple passwords (like 12345678 or qwerty), keep the session in a secure cookie and send all data to the database only as query parameters, which protects against SQL injection. Security headers are also on: the site cannot be framed by other sites, resources come only from this site, HTTPS is enforced.",
+        "We limit sign-in, sign-up, password change and request attempts. The counters live in the database, so the limit works on every server. Passwords are stored only as a scrypt hash with a random salt; sessions are stored as a hash of a random token in a secure cookie (httpOnly, SameSite, Secure).",
+        "Every contract or invoice request checks on the server that the record belongs to your account. Requests that change data are accepted only from this site. In the account you can change your password (other devices are signed out) and sign out everywhere.",
+        "Data reaches the database only as query parameters, which protects against SQL injection. Security headers are on: the site cannot be framed by other sites, resources come only from this site, HTTPS is enforced.",
+        "If a data breach happens, we will email affected users and explain what happened and what we did about it.",
       ],
     },
     {
@@ -245,6 +255,7 @@ const privacyKk: LegalDoc = {
         "Сіз енгізген шартнома мен шот деректері: есімдер, деректемелер, сомалар, жұмыс сипаттамасы, күндер.",
         "Техникалық деректер: IP-мекенжай мен сұраныс уақыты — спам мен құпиясөзді болжаудан қорғау үшін.",
         "Қорғалған cookie ішіндегі кездейсоқ сессия идентификаторы — аккаунтта қалуыңыз үшін.",
+        "Google, GitHub немесе Яндекс арқылы кірсеңіз — расталған email, атыңыз және профиль суреті. Ол сервистердің құпиясөзін біз алмаймыз.",
       ],
     },
     {
@@ -289,6 +300,7 @@ const privacyKk: LegalDoc = {
       paragraphs: [
         "Деректер аккаунтыңыз бар кезде сақталады. Кабинетте «Аккаунтты жою» түймесі бар: құпиясөзді енгізгеннен кейін аккаунт, барлық шартномалар, шоттар және сессиялар бірден және қайтарымсыз жойылады.",
         "Cookie файлдары мен браузердегі жобаларды браузер параметрлерінен кез келген уақытта өшіруге болады.",
+        "Құпиясөзі жоқ аккаунттарда (Google, GitHub немесе Яндекс арқылы кіру) жою DELETE сөзімен расталады.",
       ],
     },
     {
@@ -302,7 +314,10 @@ const privacyKk: LegalDoc = {
     {
       heading: "9. Қауіпсіздік",
       paragraphs: [
-        "Кіру және тіркелу әрекеттерін шектейміз, қарапайым құпиясөздерді қабылдамаймыз (мысалы, 12345678 немесе qwerty), сессияны қорғалған cookie-де ұстаймыз және деректерді базаға тек сұраныс параметрі ретінде жібереміз — бұл SQL-инъекциядан қорғайды. Қауіпсіздік тақырыптары да қосулы: сайтты бөгде жақтауға салуға болмайды, ресурстар тек осы сайттан алынады, HTTPS міндетті.",
+        "Кіру, тіркелу, құпиясөзді ауыстыру және өтінім әрекеттерінің санын шектейміз. Есептегіштер базада сақталады, сондықтан шектеу барлық серверлерде жұмыс істейді. Құпиясөз тек кездейсоқ тұзбен scrypt хеші түрінде, сессия қорғалған cookie-дегі (httpOnly, SameSite, Secure) кездейсоқ токен хеші түрінде сақталады.",
+        "Шартнома немесе шот туралы әр сұраныс жазбаның сіздің аккаунтыңызға тиесілі екенін серверде тексереді. Деректерді өзгертетін сұраныстар тек осы сайттан қабылданады. Кабинетте құпиясөзді ауыстыруға (басқа құрылғылар шығады) және барлық құрылғыдан шығуға болады.",
+        "Деректер базаға тек сұраныс параметрі ретінде жетеді — бұл SQL-инъекциядан қорғайды. Қауіпсіздік тақырыптары да қосулы: сайтты бөгде жақтауға салуға болмайды, ресурстар тек осы сайттан алынады, HTTPS міндетті.",
+        "Деректер жинағы ағып кетсе, зардап шеккен пайдаланушыларға email арқылы хабарлап, не болғанын және қандай шара қолданғанымызды жазамыз.",
       ],
     },
     {
@@ -357,6 +372,7 @@ const termsRu: LegalDoc = {
         "Не передавайте пароль другим людям. Вы отвечаете за действия, сделанные через ваш аккаунт.",
         "Используйте сложный пароль: минимум 8 символов, буквы и цифры или символы, без простых сочетаний.",
         "Один человек — один аккаунт. Запрещено создавать аккаунты автоматически и массово.",
+        "Вход через Google, GitHub или Яндекс возможен без пароля. Вы отвечаете за безопасность своих аккаунтов в этих сервисах.",
       ],
     },
     {
@@ -438,6 +454,7 @@ const termsEn: LegalDoc = {
         "Do not share your password. You are responsible for actions made through your account.",
         "Use a strong password: at least 8 characters, letters plus digits or symbols, no trivial combinations.",
         "One person — one account. Automated or bulk account creation is not allowed.",
+        "Google, GitHub or Yandex sign-in works without a password. You are responsible for the security of your accounts at those services.",
       ],
     },
     {
@@ -519,6 +536,7 @@ const termsKk: LegalDoc = {
         "Құпиясөзді басқаларға бермеңіз. Аккаунтыңыз арқылы жасалған әрекеттерге өзіңіз жауап бересіз.",
         "Күрделі құпиясөз қолданыңыз: кемінде 8 таңба, әріптер мен цифрлар немесе таңбалар, қарапайым тіркестерсіз.",
         "Бір адам — бір аккаунт. Аккаунттарды автоматты түрде жаппай жасауға болмайды.",
+        "Google, GitHub немесе Яндекс арқылы құпиясөзсіз кіруге болады. Ол сервистердегі аккаунттарыңыздың қауіпсіздігіне өзіңіз жауап бересіз.",
       ],
     },
     {
@@ -579,4 +597,210 @@ export const termsDocs: Record<Locale, LegalDoc> = {
   en: termsEn,
   ru: termsRu,
   kk: termsKk,
+};
+
+/* --------------------------------- Security --------------------------------- */
+
+const securityRu: LegalDoc = {
+  title: "Безопасность и защита данных",
+  subtitle:
+    "Что мы делаем, чтобы ваши документы и аккаунт оставались только вашими.",
+  updated: UPDATED.ru,
+  sections: [
+    {
+      heading: "1. Коротко",
+      paragraphs: [
+        "LinguaContracts хранит аккаунты и документы в базе Neon (PostgreSQL). Доступ к базе есть только у владельца по секретному ключу, который не хранится в коде. Сайт и база работают по HTTPS.",
+      ],
+    },
+    {
+      heading: "2. Аккаунт и пароли",
+      list: [
+        "Пароль хранится только как необратимый хеш scrypt со случайной солью. Мы не видим и не храним пароль в открытом виде.",
+        "Сессия — случайный токен в cookie с флагами httpOnly, SameSite и Secure. В базе хранится только хеш токена.",
+        "После смены пароля все другие устройства выходят из аккаунта. Кнопка «Выйти на всех устройствах» закрывает все сессии сразу.",
+        "Простые пароли вроде 12345678 или qwerty не принимаются.",
+      ],
+    },
+    {
+      heading: "3. Защита от подбора и атак",
+      list: [
+        "Число попыток входа, регистрации, смены пароля и заявок ограничено. Счётчики хранятся в базе, поэтому ограничение работает на всех серверах и не сбрасывается перезапуском.",
+        "Запросы, которые меняют данные, принимаются только с этого сайта — чужой сайт не может отправить запрос от вашего имени.",
+        "Все запросы к базе идут с параметрами, а не склейкой строк, — это защищает от SQL-инъекций.",
+        "Включены заголовки безопасности: запрет встраивания сайта в чужие рамки, строгий источник скриптов и ресурсов, HTTPS.",
+        "Введённые данные очищаются и ограничиваются по длине, а при скачивании HTML экранируются.",
+      ],
+    },
+    {
+      heading: "4. Ваши документы видны только вам",
+      paragraphs: [
+        "Каждый запрос к контракту или счёту проверяет на сервере, что запись принадлежит вашему аккаунту. По чужой ссылке открыть, изменить или удалить документ нельзя — сервер вернёт «не найдено».",
+      ],
+    },
+    {
+      heading: "5. Вход через Google, GitHub и Яндекс",
+      paragraphs: [
+        "При входе через сервис мы получаем только подтверждённый email, имя и фото профиля. Пароль от Google, GitHub или Яндекса мы не получаем. Новый аккаунт создаётся только после того, как сервис подтвердил email.",
+        "Если на этот email уже есть аккаунт с паролем, автоматическое связывание не происходит. Войдите по паролю — это защищает от захвата чужого аккаунта.",
+      ],
+    },
+    {
+      heading: "6. Если что-то пошло не так",
+      paragraphs: [
+        `Если вы заметили подозрительную активность, смените пароль в кабинете и нажмите «Выйти на всех устройствах», затем напишите на ${CONTACT_EMAIL}.`,
+        "Если произойдёт утечка данных, мы сообщим затронутым пользователям на email и опишем, что произошло и что мы сделали.",
+      ],
+    },
+    {
+      heading: "7. Честно о гарантиях",
+      paragraphs: [
+        "Ни один сайт в мире не может гарантировать абсолютную защиту от взлома. Мы закрываем известные риски, храним минимум нужных данных и не продаём их. Мы не обещаем невозможного, но обязуемся сообщать об инцидентах и быстро их устранять.",
+      ],
+    },
+    {
+      heading: "8. Сообщить об уязвимости",
+      paragraphs: [
+        `Если вы нашли проблему в безопасности, напишите на ${CONTACT_EMAIL}. Мы ответим и исправим. Пожалуйста, не проверяйте уязвимости на чужих аккаунтах и не наносите вред Сервису.`,
+      ],
+    },
+  ],
+};
+
+const securityEn: LegalDoc = {
+  title: "Security and Data Protection",
+  subtitle:
+    "What we do to keep your documents and account yours alone.",
+  updated: UPDATED.en,
+  sections: [
+    {
+      heading: "1. In short",
+      paragraphs: [
+        "LinguaContracts stores accounts and documents in a Neon (PostgreSQL) database. Only the owner can reach the database, through a secret key that is not kept in the code. The site and the database work over HTTPS.",
+      ],
+    },
+    {
+      heading: "2. Account and passwords",
+      list: [
+        "Passwords are stored only as an irreversible scrypt hash with a random salt. We never see or keep your password in plain text.",
+        "A session is a random token in a cookie with httpOnly, SameSite and Secure flags. The database keeps only the hash of the token.",
+        "After a password change all other devices are signed out. The “Sign out on all devices” button closes every session at once.",
+        "Simple passwords like 12345678 or qwerty are rejected.",
+      ],
+    },
+    {
+      heading: "3. Protection from guessing and attacks",
+      list: [
+        "Sign-in, sign-up, password change and request attempts are limited. Counters live in the database, so the limit works on every server and survives restarts.",
+        "Requests that change data are accepted only from this site — another site cannot send a request on your behalf.",
+        "All database queries use parameters, not string concatenation, which protects against SQL injection.",
+        "Security headers are on: the site cannot be framed by other sites, scripts and resources come only from this site, HTTPS is enforced.",
+        "Input is cleaned and cut to a fixed length, and HTML downloads are escaped.",
+      ],
+    },
+    {
+      heading: "4. Only you can see your documents",
+      paragraphs: [
+        "Every request for a contract or invoice checks on the server that the record belongs to your account. Another person cannot open, change or delete it through a direct link — the server answers “not found”.",
+      ],
+    },
+    {
+      heading: "5. Sign-in with Google, GitHub and Yandex",
+      paragraphs: [
+        "When you sign in through a service we receive only a verified email, name and profile photo. We never receive your Google, GitHub or Yandex password. A new account is created only after the service confirms the email.",
+        "If this email already has a password account, we do not link it automatically. Sign in with your password — this prevents account takeover.",
+      ],
+    },
+    {
+      heading: "6. If something goes wrong",
+      paragraphs: [
+        `If you notice suspicious activity, change your password in the account, press “Sign out on all devices” and write to ${CONTACT_EMAIL}.`,
+        "If a data breach happens, we will email affected users and explain what happened and what we did about it.",
+      ],
+    },
+    {
+      heading: "7. Honest about guarantees",
+      paragraphs: [
+        "No website in the world can guarantee complete protection from hacking. We close known risks, keep only the minimum data we need and never sell it. We do not promise the impossible, but we do promise to report incidents and fix them quickly.",
+      ],
+    },
+    {
+      heading: "8. Report a vulnerability",
+      paragraphs: [
+        `If you found a security problem, write to ${CONTACT_EMAIL}. We will reply and fix it. Please do not test vulnerabilities on other people's accounts and do not harm the Service.`,
+      ],
+    },
+  ],
+};
+
+const securityKk: LegalDoc = {
+  title: "Қауіпсіздік және деректерді қорғау",
+  subtitle:
+    "Құжаттарыңыз бен аккаунтыңыз тек сіздікі болуы үшін не істейміз.",
+  updated: UPDATED.kk,
+  sections: [
+    {
+      heading: "1. Қысқаша",
+      paragraphs: [
+        "LinguaContracts аккаунттар мен құжаттарды Neon (PostgreSQL) базасында сақтайды. Базаға тек иесі құпия кілт арқылы қол жеткізеді, ол кодта сақталмайды. Сайт пен база HTTPS арқылы жұмыс істейді.",
+      ],
+    },
+    {
+      heading: "2. Аккаунт және құпиясөздер",
+      list: [
+        "Құпиясөз тек кездейсоқ тұзбен қайтымсыз scrypt хеші түрінде сақталады. Біз құпиясөзді ашық түрде көрмейміз және сақтамаймыз.",
+        "Сессия — httpOnly, SameSite және Secure флагтары бар cookie-дегі кездейсоқ токен. Базада тек токен хеші сақталады.",
+        "Құпиясөзді ауыстырғаннан кейін басқа құрылғылардың барлығы шығады. «Барлық құрылғыдан шығу» түймесі барлық сессияны бірден жабады.",
+        "12345678 немесе qwerty сияқты қарапайым құпиясөздер қабылданбайды.",
+      ],
+    },
+    {
+      heading: "3. Болжау мен шабуылдардан қорғау",
+      list: [
+        "Кіру, тіркелу, құпиясөзді ауыстыру және өтінім әрекеттерінің саны шектелген. Есептегіштер базада, сондықтан шектеу барлық серверлерде жұмыс істейді және қайта іске қосуда сақталады.",
+        "Деректерді өзгертетін сұраныстар тек осы сайттан қабылданады — бөгде сайт сіздің атыңыздан сұраныс жібере алмайды.",
+        "Базаға барлық сұраныс параметрлермен жіберіледі, жолдарды біріктіру жоқ — бұл SQL-инъекциядан қорғайды.",
+        "Қауіпсіздік тақырыптары қосулы: сайтты бөгде жақтауға салуға болмайды, скрипттер мен ресурстар тек осы сайттан алынады, HTTPS міндетті.",
+        "Енгізілген деректер тазартылып, ұзындығы шектеледі, ал HTML жүктеуде экрандалады.",
+      ],
+    },
+    {
+      heading: "4. Құжаттарыңызды тек сіз көресіз",
+      paragraphs: [
+        "Шартнома немесе шот туралы әр сұраныс жазбаның сіздің аккаунтыңызға тиесілі екенін серверде тексереді. Бөгде сілтеме арқылы құжатты ашу, өзгерту немесе жою мүмкін емес — сервер «табылмады» деп жауап береді.",
+      ],
+    },
+    {
+      heading: "5. Google, GitHub және Яндекс арқылы кіру",
+      paragraphs: [
+        "Сервис арқылы кіргенде біз тек расталған email, атыңызды және профиль суретін аламыз. Google, GitHub немесе Яндекс құпиясөзін алмаймыз. Жаңа аккаунт сервис email-ді растағаннан кейін ғана жасалады.",
+        "Бұл email-ге құпиясөзді аккаунт бар болса, автоматты түрде байланыстырмаймыз. Құпиясөзбен кіріңіз — бұл біреудің аккаунтын басып алудан қорғайды.",
+      ],
+    },
+    {
+      heading: "6. Бірдеңе дұрыс болмаса",
+      paragraphs: [
+        `Күдікті әрекетті байқасаңыз, кабинетте құпиясөзді ауыстырып, «Барлық құрылғыдан шығу» түймесін басып, ${CONTACT_EMAIL} мекенжайына жазыңыз.`,
+        "Деректер жинағы ағып кетсе, зардап шеккен пайдаланушыларға email арқылы хабарлап, не болғанын және қандай шара қолданғанымызды жазамыз.",
+      ],
+    },
+    {
+      heading: "7. Кепілдік туралы шынымен",
+      paragraphs: [
+        "Әлемдегі ешбір сайт бұзудан толық қорғанысқа кепілдік бере алмайды. Біз белгілі тәуекелдерді жабамыз, қажетті деректердің аз мөлшерін ғана сақтаймыз және оларды сатпаймыз. Мүмкін емес нәрсеге уәде бермейміз, бірақ оқиғалар туралы хабарлап, тез жоюға міндеттенеміз.",
+      ],
+    },
+    {
+      heading: "8. Осалдық туралы хабарлау",
+      paragraphs: [
+        `Қауіпсіздік мәселесін тапсаңыз, ${CONTACT_EMAIL} мекенжайына жазыңыз. Жауап беріп, түзетеміз. Басқа адамдардың аккаунттарында осалдықты тексермеңіз және Сервиске зиян келтірмеңіз.`,
+      ],
+    },
+  ],
+};
+
+export const securityDocs: Record<Locale, LegalDoc> = {
+  en: securityEn,
+  ru: securityRu,
+  kk: securityKk,
 };

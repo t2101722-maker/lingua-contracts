@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { cleanContractInput, cleanLocale, UUID_RE } from "@/lib/validate";
+import { sameOrigin } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -39,6 +40,9 @@ export async function GET(_req: Request, { params }: Ctx) {
 export async function PUT(req: Request, { params }: Ctx) {
   if (!dbConfigured()) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
+  }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -78,9 +82,12 @@ export async function PUT(req: Request, { params }: Ctx) {
   }
 }
 
-export async function DELETE(_req: Request, { params }: Ctx) {
+export async function DELETE(req: Request, { params }: Ctx) {
   if (!dbConfigured()) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
+  }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
   }
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

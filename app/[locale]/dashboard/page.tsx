@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import LogoutButton from "@/components/LogoutButton";
 import DeleteButton from "@/components/DeleteButton";
 import DeleteAccountButton from "@/components/DeleteAccountButton";
+import SecurityPanel from "@/components/SecurityPanel";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
@@ -311,8 +312,32 @@ export default async function DashboardPage({
             )}
           </section>
 
+          <SecurityPanel
+            locale={locale}
+            title={t.securityTitle}
+            subtitle={t.securitySubtitle}
+            points={t.securityPoints}
+            hasPassword={user.hasPassword}
+            changePasswordTitle={t.changePasswordTitle}
+            setPasswordTitle={t.setPasswordTitle}
+            currentPasswordLabel={t.currentPassword}
+            newPasswordLabel={t.newPassword}
+            changePasswordButton={t.changePasswordButton}
+            changingPassword={t.changingPassword}
+            passwordChanged={t.passwordChanged}
+            passwordSetHint={t.passwordSetHint}
+            logoutAll={t.logoutAll}
+            logoutAllWorking={t.logoutAllWorking}
+            errorWeakPassword={t.errorWeakPassword}
+            errorBadCredentials={t.errorBadCredentials}
+            errorRateLimited={t.errorRateLimited}
+            errorGeneric={t.errorGeneric}
+          />
+
           <DeleteAccountButton
             locale={locale}
+            hasPassword={user.hasPassword}
+            oauthHint={t.deleteAccountOauthHint}
             title={t.deleteAccountTitle}
             text={t.deleteAccountText}
             button={t.deleteAccountButton}

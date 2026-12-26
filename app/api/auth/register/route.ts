@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { hashPassword, startSession } from "@/lib/auth";
-import { rateLimit } from "@/lib/rateLimit";
+import { rateLimit, rateLimitDb } from "@/lib/rateLimit";
 import { passwordProblem } from "@/lib/password";
+import { clientIp, sameOrigin } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -12,10 +13,16 @@ export async function POST(req: Request) {
   if (!dbConfigured()) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
   }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
+  }
 
   try {
-    const ip = req.headers.get("x-forwarded-for") ?? "local";
-    if (!rateLimit(`register:${ip}`, 10, 60_000)) {
+    const ip = clientIp(req);
+    if (
+      !rateLimit(`register:${ip}`, 10, 60_000) ||
+      !(await rateLimitDb(`register:${ip}`, 20, 10 * 60_000))
+    ) {
       return NextResponse.json({ error: "rate_limited" }, { status: 429 });
     }
 
@@ -40,16 +47,16 @@ export async function POST(req: Request) {
     await ensureSchema();
     const sql = getDb();
 
-    const existing = await sql`SELECT id FROM users WHERE email = ${email} LIMIT 1`;
-    if (existing.length > 0) {
-      return NextResponse.json({ error: "email_taken" }, { status: 409 });
-    }
-
+    // One statement is safe against two parallel sign-ups with the same email.
     const rows = await sql`
       INSERT INTO users (email, password_hash)
       VALUES (${email}, ${hashPassword(password)})
+      ON CONFLICT (email) DO NOTHING
       RETURNING id::text AS id, email, plan
     `;
+    if (rows.length === 0) {
+      return NextResponse.json({ error: "email_taken" }, { status: 409 });
+    }
     const user = rows[0] as { id: string; email: string; plan: string };
     await startSession(user.id);
 

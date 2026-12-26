@@ -89,6 +89,7 @@ export type Dict = {
     note: string;
     privacy: string;
     terms: string;
+    security: string;
   };
   cookie: { text: string; link: string; accept: string };
   account: {
@@ -117,6 +118,13 @@ export type Dict = {
     errorRateLimited: string;
     errorDb: string;
     errorGeneric: string;
+    oauthOr: string;
+    oauthGoogle: string;
+    oauthGithub: string;
+    oauthYandex: string;
+    errorOauthUnavailable: string;
+    errorOauthFailed: string;
+    errorOauthConflict: string;
     logout: string;
     dashboardTitle: string;
     dashboardSubtitle: string;
@@ -156,6 +164,20 @@ export type Dict = {
     deleteAccountConfirm: string;
     deleteAccountCancel: string;
     deleteAccountWorking: string;
+    deleteAccountOauthHint: string;
+    securityTitle: string;
+    securitySubtitle: string;
+    securityPoints: string[];
+    changePasswordTitle: string;
+    setPasswordTitle: string;
+    currentPassword: string;
+    newPassword: string;
+    changePasswordButton: string;
+    changingPassword: string;
+    passwordChanged: string;
+    passwordSetHint: string;
+    logoutAll: string;
+    logoutAllWorking: string;
   };
   invoice: {
     navLabel: string;
@@ -501,6 +523,7 @@ const en: Dict = {
     note: "Accounts, contract history and invoices are live.",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
+    security: "Security",
   },
   cookie: {
     text: "We use only necessary cookies to keep you signed in. No ads or trackers.",
@@ -536,6 +559,16 @@ const en: Dict = {
     errorRateLimited: "Too many attempts. Wait a minute and try again.",
     errorDb: "Accounts are not available right now. Try again later.",
     errorGeneric: "Something went wrong. Try again.",
+    oauthOr: "or continue with",
+    oauthGoogle: "Continue with Google",
+    oauthGithub: "Continue with GitHub",
+    oauthYandex: "Continue with Yandex",
+    errorOauthUnavailable:
+      "This sign-in method is not set up yet. Use email and password.",
+    errorOauthFailed:
+      "Could not sign in through the service. Try again.",
+    errorOauthConflict:
+      "This email already has a password account. Sign in with your email and password.",
     logout: "Sign out",
     dashboardTitle: "Your account",
     dashboardSubtitle: "Contracts and invoices are saved for you.",
@@ -577,6 +610,27 @@ const en: Dict = {
     deleteAccountConfirm: "Delete forever",
     deleteAccountCancel: "Cancel",
     deleteAccountWorking: "Deleting...",
+    deleteAccountOauthHint:
+      "This account has no password (you sign in through Google, GitHub or Yandex). Type DELETE to confirm.",
+    securityTitle: "Account security",
+    securitySubtitle:
+      "A few steps that keep your contracts and invoices private.",
+    securityPoints: [
+      "Every contract and invoice is tied to your account. Other users cannot open, change or delete them.",
+      "Passwords are stored only as a one-way hash. We never see your password.",
+      "Changing your password signs out all other devices.",
+    ],
+    changePasswordTitle: "Change password",
+    setPasswordTitle: "Set a password",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    changePasswordButton: "Save password",
+    changingPassword: "Saving...",
+    passwordChanged: "Password saved. Other devices are signed out.",
+    passwordSetHint:
+      "You sign in through Google, GitHub or Yandex. Set a password to also sign in with email.",
+    logoutAll: "Sign out on all devices",
+    logoutAllWorking: "Signing out...",
   },
   invoice: {
     navLabel: "Invoices",
@@ -928,6 +982,7 @@ const ru: Dict = {
     note: "Аккаунты, история контрактов и счета уже работают.",
     privacy: "Политика конфиденциальности",
     terms: "Условия использования",
+    security: "Безопасность",
   },
   cookie: {
     text: "Мы используем только необходимые cookie, чтобы вы оставались в аккаунте. Без рекламы и трекеров.",
@@ -963,6 +1018,15 @@ const ru: Dict = {
     errorRateLimited: "Слишком много попыток. Подождите минуту и попробуйте снова.",
     errorDb: "Аккаунты сейчас недоступны. Попробуйте позже.",
     errorGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
+    oauthOr: "или войдите через",
+    oauthGoogle: "Войти через Google",
+    oauthGithub: "Войти через GitHub",
+    oauthYandex: "Войти через Яндекс",
+    errorOauthUnavailable:
+      "Этот способ входа ещё не настроен. Войдите по email и паролю.",
+    errorOauthFailed: "Не удалось войти через сервис. Попробуйте ещё раз.",
+    errorOauthConflict:
+      "На этот email уже есть аккаунт с паролем. Войдите по email и паролю.",
     logout: "Выйти",
     dashboardTitle: "Ваш кабинет",
     dashboardSubtitle: "Контракты и счета сохраняются здесь.",
@@ -1004,6 +1068,27 @@ const ru: Dict = {
     deleteAccountConfirm: "Удалить навсегда",
     deleteAccountCancel: "Отмена",
     deleteAccountWorking: "Удаляем...",
+    deleteAccountOauthHint:
+      "У этого аккаунта нет пароля (вы входите через Google, GitHub или Яндекс). Введите DELETE для подтверждения.",
+    securityTitle: "Безопасность аккаунта",
+    securitySubtitle:
+      "Несколько шагов, которые держат ваши контракты и счета под замком.",
+    securityPoints: [
+      "Каждый контракт и счёт привязан к вашему аккаунту. Другие пользователи не могут открыть, изменить или удалить их.",
+      "Пароль хранится только в виде необратимого хеша. Мы не видим ваш пароль.",
+      "После смены пароля все другие устройства выходят из аккаунта.",
+    ],
+    changePasswordTitle: "Сменить пароль",
+    setPasswordTitle: "Задать пароль",
+    currentPassword: "Текущий пароль",
+    newPassword: "Новый пароль",
+    changePasswordButton: "Сохранить пароль",
+    changingPassword: "Сохраняем...",
+    passwordChanged: "Пароль сохранён. Остальные устройства вышли из аккаунта.",
+    passwordSetHint:
+      "Вы входите через Google, GitHub или Яндекс. Задайте пароль, чтобы входить ещё и по email.",
+    logoutAll: "Выйти на всех устройствах",
+    logoutAllWorking: "Выходим...",
   },
   invoice: {
     navLabel: "Счета",
@@ -1356,6 +1441,7 @@ const kk: Dict = {
     note: "Аккаунттар, шартнома тарихы және шоттар жұмыс істейді.",
     privacy: "Құпиялылық саясаты",
     terms: "Пайдалану шарттары",
+    security: "Қауіпсіздік",
   },
   cookie: {
     text: "Аккаунтта қалуыңыз үшін тек қажетті cookie қолданамыз. Жарнама мен трекерлер жоқ.",
@@ -1391,6 +1477,15 @@ const kk: Dict = {
     errorRateLimited: "Әрекет тым көп. Бір минут күтіп, қайталаңыз.",
     errorDb: "Аккаунттар қазір қолжетімсіз. Кейінірек қайталаңыз.",
     errorGeneric: "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
+    oauthOr: "немесе мыналар арқылы кіріңіз",
+    oauthGoogle: "Google арқылы кіру",
+    oauthGithub: "GitHub арқылы кіру",
+    oauthYandex: "Яндекс арқылы кіру",
+    errorOauthUnavailable:
+      "Бұл кіру тәсілі әзірге бапталмаған. Email және құпиясөзбен кіріңіз.",
+    errorOauthFailed: "Сервис арқылы кіру мүмкін болмады. Қайталап көріңіз.",
+    errorOauthConflict:
+      "Бұл email-ге құпиясөзді аккаунт бар. Email және құпиясөзбен кіріңіз.",
     logout: "Шығу",
     dashboardTitle: "Сіздің кабинетіңіз",
     dashboardSubtitle: "Шартномалар мен шоттар осында сақталады.",
@@ -1432,6 +1527,27 @@ const kk: Dict = {
     deleteAccountConfirm: "Мүлдем жою",
     deleteAccountCancel: "Болдырмау",
     deleteAccountWorking: "Жойылуда...",
+    deleteAccountOauthHint:
+      "Бұл аккаунттың құпиясөзі жоқ (Google, GitHub немесе Яндекс арқылы кіресіз). Растау үшін DELETE деп жазыңыз.",
+    securityTitle: "Аккаунт қауіпсіздігі",
+    securitySubtitle:
+      "Шартномаларыңыз бен шоттарыңызды қорғайтын бірнеше қадам.",
+    securityPoints: [
+      "Әр шартнома мен шот сіздің аккаунтыңызға байланған. Басқа пайдаланушылар оларды аша, өзгерте немесе жоя алмайды.",
+      "Құпиясөз тек қайтымсыз хеш түрінде сақталады. Біз құпиясөзіңізді көрмейміз.",
+      "Құпиясөзді ауыстырғаннан кейін басқа құрылғылардың барлығы аккаунттан шығады.",
+    ],
+    changePasswordTitle: "Құпиясөзді ауыстыру",
+    setPasswordTitle: "Құпиясөз орнату",
+    currentPassword: "Ағымдағы құпиясөз",
+    newPassword: "Жаңа құпиясөз",
+    changePasswordButton: "Құпиясөзді сақтау",
+    changingPassword: "Сақталуда...",
+    passwordChanged: "Құпиясөз сақталды. Басқа құрылғылар аккаунттан шықты.",
+    passwordSetHint:
+      "Сіз Google, GitHub немесе Яндекс арқылы кіресіз. Email арқылы да кіру үшін құпиясөз орнатыңыз.",
+    logoutAll: "Барлық құрылғыдан шығу",
+    logoutAllWorking: "Шығуда...",
   },
   invoice: {
     navLabel: "Шот-фактуралар",

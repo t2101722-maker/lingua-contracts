@@ -14,6 +14,8 @@ type Props = {
   wrongPassword: string;
   tooMany: string;
   failed: string;
+  hasPassword: boolean;
+  oauthHint: string;
 };
 
 export default function DeleteAccountButton({
@@ -28,22 +30,29 @@ export default function DeleteAccountButton({
   wrongPassword,
   tooMany,
   failed,
+  hasPassword,
+  oauthHint,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
+  const [confirmWord, setConfirmWord] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  const ready = hasPassword ? Boolean(password) : confirmWord.trim().toUpperCase() === "DELETE";
+
   async function handleDelete(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!password) return;
+    if (!ready) return;
     setBusy(true);
     setError("");
     try {
       const res = await fetch("/api/account", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify(
+          hasPassword ? { password } : { confirm: confirmWord.trim().toUpperCase() }
+        ),
       });
       if (res.ok) {
         window.location.href = `/${locale}`;
@@ -60,7 +69,7 @@ export default function DeleteAccountButton({
   }
 
   return (
-    <section className="mt-16 rounded-2xl border border-rule bg-white p-5 sm:p-6">
+    <section className="mt-6 rounded-2xl border border-rule bg-white p-5 sm:p-6">
       <h2 className="text-base font-semibold tracking-[-0.01em] text-ink">
         {title}
       </h2>
@@ -76,22 +85,42 @@ export default function DeleteAccountButton({
         </button>
       ) : (
         <form onSubmit={handleDelete} className="mt-4 max-w-sm space-y-3">
-          <div>
-            <label
-              htmlFor="account-delete-password"
-              className="mb-1.5 block text-xs font-medium text-ink-soft"
-            >
-              {passwordLabel}
-            </label>
-            <input
-              id="account-delete-password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20"
-            />
-          </div>
+          {hasPassword ? (
+            <div>
+              <label
+                htmlFor="account-delete-password"
+                className="mb-1.5 block text-xs font-medium text-ink-soft"
+              >
+                {passwordLabel}
+              </label>
+              <input
+                id="account-delete-password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20"
+              />
+            </div>
+          ) : (
+            <div>
+              <label
+                htmlFor="account-delete-confirm"
+                className="mb-1.5 block text-xs font-medium text-ink-soft"
+              >
+                {oauthHint}
+              </label>
+              <input
+                id="account-delete-confirm"
+                type="text"
+                autoComplete="off"
+                placeholder="DELETE"
+                value={confirmWord}
+                onChange={(e) => setConfirmWord(e.target.value)}
+                className="w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20"
+              />
+            </div>
+          )}
           {error && (
             <p role="alert" className="text-xs text-red-700">
               {error}
@@ -100,7 +129,7 @@ export default function DeleteAccountButton({
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
-              disabled={busy || !password}
+              disabled={busy || !ready}
               className="min-h-[38px] rounded-full bg-red-700 px-4 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? working : confirm}
@@ -110,6 +139,7 @@ export default function DeleteAccountButton({
               onClick={() => {
                 setOpen(false);
                 setPassword("");
+                setConfirmWord("");
                 setError("");
               }}
               disabled={busy}

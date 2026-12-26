@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { clean, cleanLocale } from "@/lib/validate";
-import { rateLimit } from "@/lib/rateLimit";
+import { rateLimit, rateLimitDb } from "@/lib/rateLimit";
+import { clientIp, sameOrigin } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -12,10 +13,16 @@ export async function POST(req: Request) {
   if (!dbConfigured()) {
     return NextResponse.json({ error: "db_unavailable" }, { status: 503 });
   }
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "bad_origin" }, { status: 403 });
+  }
 
   try {
-    const ip = req.headers.get("x-forwarded-for") ?? "local";
-    if (!rateLimit(`pro-request:${ip}`, 10, 60_000)) {
+    const ip = clientIp(req);
+    if (
+      !rateLimit(`pro-request:${ip}`, 10, 60_000) ||
+      !(await rateLimitDb(`pro-request:${ip}`, 20, 10 * 60_000))
+    ) {
       return NextResponse.json({ error: "rate_limited" }, { status: 429 });
     }
 

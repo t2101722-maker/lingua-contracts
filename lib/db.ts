@@ -35,7 +35,7 @@ async function createSchema(): Promise<void> {
     CREATE TABLE IF NOT EXISTS users (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
       email text UNIQUE NOT NULL,
-      password_hash text NOT NULL,
+      password_hash text,
       plan text NOT NULL DEFAULT 'free',
       contracts_created integer NOT NULL DEFAULT 0,
       invoices_created integer NOT NULL DEFAULT 0,
@@ -45,6 +45,17 @@ async function createSchema(): Promise<void> {
   // Lifetime counters for the Free plan limit: deleting a record does not free a place.
   await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS contracts_created integer NOT NULL DEFAULT 0`;
   await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS invoices_created integer NOT NULL DEFAULT 0`;
+  // OAuth accounts have no password, so the column must allow NULL.
+  await sql`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL`;
+  // Linked sign-in providers: Google, GitHub, Yandex.
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id text`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS github_id text`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS yandex_id text`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS name text`;
+  await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url text`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_google_idx ON users (google_id) WHERE google_id IS NOT NULL`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_github_idx ON users (github_id) WHERE github_id IS NOT NULL`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS users_yandex_idx ON users (yandex_id) WHERE yandex_id IS NOT NULL`;
 
   await sql`
     CREATE TABLE IF NOT EXISTS sessions (
@@ -54,6 +65,7 @@ async function createSchema(): Promise<void> {
       created_at timestamptz NOT NULL DEFAULT now()
     )
   `;
+  await sql`CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions (user_id)`;
 
   await sql`
     CREATE TABLE IF NOT EXISTS contracts (
@@ -97,6 +109,27 @@ async function createSchema(): Promise<void> {
       email text NOT NULL,
       locale text NOT NULL DEFAULT 'ru',
       created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+
+  // One-time OAuth states. Removed as soon as the callback uses them.
+  await sql`
+    CREATE TABLE IF NOT EXISTS oauth_states (
+      state text PRIMARY KEY,
+      provider text NOT NULL,
+      verifier text NOT NULL DEFAULT '',
+      locale text NOT NULL DEFAULT 'ru',
+      expires_at timestamptz NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `;
+
+  // Shared attempt counters (login, register, password change, Pro requests).
+  await sql`
+    CREATE TABLE IF NOT EXISTS rate_limits (
+      key text PRIMARY KEY,
+      count integer NOT NULL,
+      reset_at timestamptz NOT NULL
     )
   `;
 }

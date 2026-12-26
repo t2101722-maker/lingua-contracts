@@ -74,6 +74,11 @@ export default function Footer({
                   {d.footer.terms}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/security`} className="hover:text-ink">
+                  {d.footer.security}
+                </Link>
+              </li>
             </ul>
           </div>
 

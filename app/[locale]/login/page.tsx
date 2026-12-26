@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AuthForm from "@/components/AuthForm";
 import { getCurrentUser } from "@/lib/auth";
 import { getDict, isLocale } from "@/lib/i18n";
+import { configuredOAuthProviders } from "@/lib/oauth";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,7 @@ export default async function LoginPage({
 
   const user = await getCurrentUser();
   if (user) redirect(`/${locale}/dashboard`);
+  const providers = configuredOAuthProviders();
 
   return (
     <div className="min-h-screen">
@@ -33,7 +35,7 @@ export default async function LoginPage({
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-20">
-          <AuthForm locale={locale} />
+          <AuthForm locale={locale} providers={providers} />
         </div>
       </main>
       <Footer d={d} locale={locale} />
