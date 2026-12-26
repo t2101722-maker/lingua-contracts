@@ -21,7 +21,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-sans)",
+          "Golos Text",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -30,7 +30,7 @@ const config: Config = {
           "Arial",
           "sans-serif",
         ],
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
+        serif: ["EB Garamond", "Georgia", "Times New Roman", "serif"],
       },
     },
   },

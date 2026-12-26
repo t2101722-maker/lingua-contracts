@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,6 +15,8 @@
   --accent: #b4431f;
   --accent-deep: #93351a;
   --accent-tint: #f4e2d7;
+  --font-serif: "EB Garamond";
+  --font-sans: "Golos Text";
 }
 
 html {
