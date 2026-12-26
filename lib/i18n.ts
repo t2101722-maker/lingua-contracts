@@ -63,6 +63,25 @@ export type Dict = {
     benefits: string[];
   };
   faq: { title: string; items: QA[] };
+  tour: {
+    launcher: string;
+    step: string;
+    of: string;
+    next: string;
+    back: string;
+    skip: string;
+    done: string;
+    close: string;
+    steps: Feature[];
+  };
+  trust: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Feature[];
+    ownerTitle: string;
+    ownerText: string;
+  };
   cta: { title: string; text: string; button: string };
   footer: {
     tagline: string;
@@ -399,7 +418,77 @@ const en: Dict = {
         q: "Is my data safe?",
         a: "Without an account the builder works fully in your browser and the contract data is not sent to the server. With an account, contracts and invoices are stored in your personal history and only you can see them.",
       },
+      {
+        q: "Who is behind the service?",
+        a: "LinguaContracts is an independent project from Kazakhstan. The owner is a private person. Questions and requests go to t2101722@gmail.com and a real person replies.",
+      },
+      {
+        q: "Can I delete my account and data?",
+        a: "Yes. The account page has a Delete account button. The account, contracts, invoices and sessions are removed at once, as described in the Privacy Policy.",
+      },
     ],
+  },
+  tour: {
+    launcher: "See how the site works",
+    step: "Step",
+    of: "of",
+    next: "Next",
+    back: "Back",
+    skip: "Skip the guide",
+    done: "Got it",
+    close: "Close guide",
+    steps: [
+      {
+        title: "Start here",
+        text: "A contract in English, Russian and Kazakh in about a minute. The builder works without an account, so you can start right away.",
+      },
+      {
+        title: "The document builds itself",
+        text: "Fill in the form on the left and see the ready contract on the right. Download the file, print it or save it as PDF.",
+      },
+      {
+        title: "Everything inside",
+        text: "A full service agreement structure: parties, scope, price, deadlines, confidentiality and disputes. Plus invoices for your clients.",
+      },
+      {
+        title: "Three steps",
+        text: "Fill the form, get the text in 3 languages, send it to the client. No lawyer or translator needed.",
+      },
+      {
+        title: "Fair price",
+        text: "Free plan: 3 contracts and 3 invoices in total. Pro is $12 per month for unlimited documents. We turn it on after a request, no card needed now.",
+      },
+      {
+        title: "Who we are",
+        text: "An independent project from Kazakhstan. Open privacy policy and terms in 3 languages, one-click account deletion, and a real person answers your email.",
+      },
+    ],
+  },
+  trust: {
+    eyebrow: "05",
+    title: "Clear terms, no small print",
+    subtitle: "We do not promise what we cannot do. Here is what you can check right now.",
+    items: [
+      {
+        title: "Open documents",
+        text: "The Privacy Policy and the Terms of Service are written in plain language and available in all three languages.",
+      },
+      {
+        title: "You control your data",
+        text: "Without an account nothing leaves your computer. With an account you can delete it and all documents in one click.",
+      },
+      {
+        title: "No hidden charges",
+        text: "The Free plan needs no card. Pro costs $12 per month and we turn it on by hand after your request.",
+      },
+      {
+        title: "A real person answers",
+        text: "Write to our email. The owner reads it and replies, usually within one day.",
+      },
+    ],
+    ownerTitle: "Who is behind the service",
+    ownerText:
+      "LinguaContracts is an independent project from Kazakhstan. The owner is a private person, not a call center. Write directly:",
   },
   cta: {
     title: "Win your first foreign client with a proper contract",
@@ -756,7 +845,77 @@ const ru: Dict = {
         q: "Мои данные в безопасности?",
         a: "Без аккаунта конструктор работает полностью в вашем браузере, данные не отправляются на сервер. С аккаунтом контракты и счета хранятся в вашей личной истории и видны только вам.",
       },
+      {
+        q: "Кто стоит за сервисом?",
+        a: "LinguaContracts — независимый проект из Казахстана. Владелец — частное лицо. Вопросы и заявки приходят на t2101722@gmail.com, отвечает живой человек.",
+      },
+      {
+        q: "Можно ли удалить аккаунт и данные?",
+        a: "Да. В кабинете есть кнопка «Удалить аккаунт»: аккаунт, контракты, счета и сессии удаляются сразу, как и написано в Политике конфиденциальности.",
+      },
     ],
+  },
+  tour: {
+    launcher: "Посмотреть, как всё устроено",
+    step: "Шаг",
+    of: "из",
+    next: "Далее",
+    back: "Назад",
+    skip: "Пропустить гид",
+    done: "Понятно",
+    close: "Закрыть гид",
+    steps: [
+      {
+        title: "Начните здесь",
+        text: "Контракт на английском, русском и казахском за минуту. Конструктор работает без аккаунта, начинать можно сразу.",
+      },
+      {
+        title: "Документ собирается сам",
+        text: "Заполняете форму слева — справа сразу готовый контракт. Скачайте файл, распечатайте или сохраните в PDF.",
+      },
+      {
+        title: "Всё под рукой",
+        text: "Полная структура договора: стороны, предмет, цена, сроки, конфиденциальность и споры. И счета для клиентов.",
+      },
+      {
+        title: "Три шага",
+        text: "Заполнили форму, получили текст на 3 языках, отправили клиенту. Юрист и переводчик не нужны.",
+      },
+      {
+        title: "Честная цена",
+        text: "Бесплатно: 3 контракта и 3 счёта всего. Pro — $12 в месяц за документы без ограничений. Включаем после заявки, карта сейчас не нужна.",
+      },
+      {
+        title: "Кто мы",
+        text: "Независимый проект из Казахстана. Открытые политика и условия на 3 языках, удаление аккаунта в один клик, на письма отвечает живой человек.",
+      },
+    ],
+  },
+  trust: {
+    eyebrow: "05",
+    title: "Понятные условия без мелкого шрифта",
+    subtitle: "Мы не обещаем того, чего нет. Вот что можно проверить прямо сейчас.",
+    items: [
+      {
+        title: "Открытые документы",
+        text: "Политика конфиденциальности и условия использования написаны простым языком и доступны на трёх языках.",
+      },
+      {
+        title: "Данные под вашим контролем",
+        text: "Без аккаунта ничего не уходит с вашего компьютера. Аккаунт и все документы удаляются в один клик.",
+      },
+      {
+        title: "Без скрытых платежей",
+        text: "Для бесплатного тарифа карта не нужна. Pro стоит $12 в месяц, включаем вручную после заявки.",
+      },
+      {
+        title: "Отвечает живой человек",
+        text: "Напишите на почту. Письмо читает владелец сервиса и отвечает, обычно в течение дня.",
+      },
+    ],
+    ownerTitle: "Кто стоит за сервисом",
+    ownerText:
+      "LinguaContracts — независимый проект из Казахстана. Владелец — частное лицо, а не колл-центр. Пишите напрямую:",
   },
   cta: {
     title: "Найдите первого зарубежного клиента с нормальным контрактом",
@@ -1114,7 +1273,77 @@ const kk: Dict = {
         q: "Деректерім қауіпсіз бе?",
         a: "Аккаунтсыз құрастырушы толықтай браузерде жұмыс істейді, деректер серверге жіберілмейді. Аккаунтпен шартномалар мен шоттар жеке тарихыңызда сақталады және оларды тек сіз көресіз.",
       },
+      {
+        q: "Сервистің артында кім тұр?",
+        a: "LinguaContracts — Қазақстандағы тәуелсіз жоба. Иесі — жеке тұлға. Сұрақтар мен өтінімдер t2101722@gmail.com мекенжайына келеді, тірі адам жауап береді.",
+      },
+      {
+        q: "Аккаунт пен деректерді жоюға бола ма?",
+        a: "Иә. Кабинетте «Аккаунтты жою» түймесі бар: аккаунт, шартномалар, шоттар және сессиялар бірден жойылады, Құпиялылық саясатында жазылғандай.",
+      },
     ],
+  },
+  tour: {
+    launcher: "Сайт қалай құрылғанын көріңіз",
+    step: "Қадам",
+    of: "/",
+    next: "Келесі",
+    back: "Артқа",
+    skip: "Гидті өткізіп жіберу",
+    done: "Түсінікті",
+    close: "Гидті жабу",
+    steps: [
+      {
+        title: "Осы жерден бастаңыз",
+        text: "Ағылшын, орыс және қазақ тіліндегі шартнома — бір минутта. Құрастырушы аккаунтсыз жұмыс істейді, бірден бастауға болады.",
+      },
+      {
+        title: "Құжат өзі жиналады",
+        text: "Сол жақтағы форманы толтырыңыз — оң жақта дайын шартнома шығады. Файлды жүктеп алыңыз, басып шығарыңыз немесе PDF етіп сақтаңыз.",
+      },
+      {
+        title: "Барлығы бір жерде",
+        text: "Шартноманың толық құрылымы: тараптар, пән, баға, мерзімдер, құпиялылық және даулар. Және клиентке арналған шоттар.",
+      },
+      {
+        title: "Үш қадам",
+        text: "Форманы толтырдыңыз, 3 тілде мәтін алдыңыз, клиентке жібердіңіз. Заңгер де, аудармашы да қажет емес.",
+      },
+      {
+        title: "Әділ баға",
+        text: "Тегін: барлығы 3 шартнома және 3 шот. Pro — айына $12, құжаттар шектеусіз. Өтінімнен кейін қосамыз, карта қазір керек емес.",
+      },
+      {
+        title: "Біз кімбіз",
+        text: "Қазақстандағы тәуелсіз жоба. 3 тілдегі ашық саясат пен шарттар, аккаунтты бір басумен жою, хатқа тірі адам жауап береді.",
+      },
+    ],
+  },
+  trust: {
+    eyebrow: "05",
+    title: "Ұсақ жазбасыз түсінікті шарттар",
+    subtitle: "Жоқ нәрсені уәде етпейміз. Мынаны қазір тексере аласыз.",
+    items: [
+      {
+        title: "Ашық құжаттар",
+        text: "Құпиялылық саясаты мен пайдалану шарттары қарапайым тілде жазылған және үш тілде де бар.",
+      },
+      {
+        title: "Деректеріңіз өз қолыңызда",
+        text: "Аккаунтсыз ештеңе компьютеріңізден шықпайды. Аккаунт пен барлық құжат бір басумен жойылады.",
+      },
+      {
+        title: "Жасырын төлем жоқ",
+        text: "Тегін тарифке карта керек емес. Pro айына $12 тұрады, өтінімнен кейін қолмен қосамыз.",
+      },
+      {
+        title: "Тірі адам жауап береді",
+        text: "Поштаға жазыңыз. Хатты сервис иесі оқып, әдетте бір күн ішінде жауап береді.",
+      },
+    ],
+    ownerTitle: "Сервистің артында кім тұр",
+    ownerText:
+      "LinguaContracts — Қазақстандағы тәуелсіз жоба. Иесі — жеке тұлға, колл-орталық емес. Тікелей жазыңыз:",
   },
   cta: {
     title: "Дұрыс шартномамен алғашқы шетелдік клиентті жеңіңіз",

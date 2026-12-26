@@ -26,6 +26,12 @@ export default function Footer({
             <p className="mt-4 max-w-xs text-sm leading-6 text-ink-soft">
               {d.footer.tagline}
             </p>
+            <a
+              href="mailto:t2101722@gmail.com"
+              className="mt-3 inline-block text-sm text-ink-soft underline underline-offset-2 transition-colors duration-150 hover:text-ink"
+            >
+              t2101722@gmail.com
+            </a>
           </div>
 
           <div>

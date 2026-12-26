@@ -71,6 +71,15 @@ export function IconLock({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
+export function IconCompass({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg {...svgProps} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+    </svg>
+  );
+}
+
 export function IconBolt({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg {...svgProps} className={className}>

@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProSignup from "@/components/ProSignup";
+import SiteTour from "@/components/SiteTour";
 import {
   IconArrowRight,
   IconBolt,
@@ -54,7 +55,10 @@ export default async function LandingPage({
       <Header locale={locale} nav={d.nav} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-rule">
+      <section
+        id="tour-hero"
+        className="relative scroll-mt-20 overflow-hidden border-b border-rule"
+      >
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="glow-warm pointer-events-none absolute inset-x-0 top-0 h-[520px]" aria-hidden="true" />
 
@@ -86,6 +90,9 @@ export default async function LandingPage({
                 {d.hero.ctaSecondary}
               </a>
             </div>
+            <div className="mt-4 flex justify-center">
+              <SiteTour t={d.tour} />
+            </div>
             <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-ink-faint">
               {d.hero.mockCheck.map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
@@ -97,7 +104,10 @@ export default async function LandingPage({
           </div>
 
           {/* Product window */}
-          <div className="reveal reveal-2 relative mx-auto mt-14 max-w-5xl">
+          <div
+            id="tour-preview"
+            className="reveal reveal-2 relative mx-auto mt-14 max-w-5xl scroll-mt-24"
+          >
             <div
               className="pointer-events-none absolute -inset-x-6 -bottom-8 top-16 rounded-[40px] bg-accent/10 blur-3xl"
               aria-hidden="true"
@@ -508,6 +518,55 @@ export default async function LandingPage({
                 </p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust */}
+      <section id="trust" className="scroll-mt-16 border-y border-rule bg-paper-deep">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
+          <div className="max-w-2xl">
+            <Eyebrow>{d.trust.eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.5rem]">
+              {d.trust.title}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-ink-soft">
+              {d.trust.subtitle}
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+            {d.trust.items.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-2xl border border-rule bg-white p-6"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-rule bg-accent-tint text-accent">
+                  <IconCheck className="h-[18px] w-[18px]" />
+                </span>
+                <h3 className="mt-5 text-base font-semibold tracking-[-0.01em] text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-6 text-ink-soft">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-rule bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="max-w-2xl">
+              <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">
+                {d.trust.ownerTitle}
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-ink-soft">
+                {d.trust.ownerText}
+              </p>
+            </div>
+            <a
+              href="mailto:t2101722@gmail.com"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors duration-150 hover:bg-accent"
+            >
+              t2101722@gmail.com
+            </a>
           </div>
         </div>
       </section>
