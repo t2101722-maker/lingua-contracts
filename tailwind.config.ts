@@ -9,19 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F7F3EC",
-        "paper-deep": "#EFE7DA",
-        ink: "#1B1815",
-        "ink-soft": "#4A433B",
-        "ink-faint": "#7B7266",
-        rule: "#DED4C4",
-        accent: "#B4431F",
-        "accent-deep": "#93351A",
-        "accent-tint": "#F4E2D7",
+        paper: "#FFFFFF",
+        "paper-deep": "#FAF9F6",
+        ink: "#0B0B0C",
+        "ink-soft": "#52525B",
+        "ink-faint": "#8A8A8F",
+        rule: "#E7E4DE",
+        accent: "#C2410C",
+        "accent-deep": "#9A3412",
+        "accent-tint": "#FFF2EA",
       },
       fontFamily: {
         sans: [
-          "Golos Text",
+          "Inter",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
