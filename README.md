@@ -10,7 +10,7 @@ Multilingual contract and invoice builder for freelancers in the CIS and Kazakhs
 - Tailwind CSS
 - Neon serverless Postgres (`@neondatabase/serverless`) for accounts, history and Pro requests
 - Own email + password auth: scrypt password hashes, random session token in an http-only cookie
-- OAuth sign-in / sign-up: Google, GitHub, Yandex (optional, enabled by environment variables)
+- Google sign-in / sign-up (optional, enabled by environment variables)
 - Languages: `/en`, `/ru`, `/kk`
 
 ## Run locally
@@ -29,7 +29,7 @@ Pages:
 - `/ru`, `/en`, `/kk` — landing page
 - `/ru/builder`, `/en/builder`, `/kk/builder` — contract builder (`?contract=<id>` opens a saved one)
 - `/ru/invoices`, `/en/invoices`, `/kk/invoices` — invoice builder (`?invoice=<id>` opens a saved one)
-- `/ru/login` — sign in / create account (email + password, or Google / GitHub / Yandex when configured)
+- `/ru/login` — sign in / create account (email + password, or Google when configured)
 - `/ru/dashboard` — account: contract and invoice history, security panel
 - `/ru/security` — security and data protection page
 
@@ -42,7 +42,7 @@ app/
   globals.css              styles + print rules
   api/
     auth/{register,login,logout,logout-all,password}   session API
-    auth/oauth/[provider]          OAuth start + callback (Google, GitHub, Yandex)
+    auth/oauth/[provider]          OAuth start + callback (Google)
     contracts/[id]                 contract history API
     invoices/[id]                  invoice history API
     pro-request                    saves Pro email requests
@@ -65,7 +65,7 @@ lib/
   invoice.ts               invoice generator (text, HTML, plain text)
   db.ts                    Neon client + automatic schema
   auth.ts                  password hashing, sessions, current user
-  oauth.ts                 OAuth providers (Google, GitHub, Yandex)
+  oauth.ts                 Google OAuth provider
   security.ts              client IP + same-origin request checks
   validate.ts              input cleaning
   rateLimit.ts             in-memory + database attempt limits
@@ -77,20 +77,16 @@ lib/
 | --- | --- |
 | `DATABASE_URL` | Neon Postgres connection string (project → Connection Details) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in (optional) |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub sign-in (optional) |
-| `YANDEX_CLIENT_ID`, `YANDEX_CLIENT_SECRET` | Yandex sign-in (optional) |
 | `APP_URL` | Public site URL for OAuth redirects, e.g. `https://lingua-contracts.vercel.app` (recommended) |
 
 Set them in Vercel → Project → Settings → Environment Variables (Production and Preview).
 
-OAuth redirect URI to register at each provider:
+OAuth redirect URI for Google:
 
-- Google: `https://lingua-contracts.vercel.app/api/auth/oauth/google/callback`
-- GitHub: `https://lingua-contracts.vercel.app/api/auth/oauth/github/callback`
-- Yandex: `https://lingua-contracts.vercel.app/api/auth/oauth/yandex/callback`
+- `https://lingua-contracts.vercel.app/api/auth/oauth/google/callback`
 
-For local tests use `http://localhost:3000/api/auth/oauth/<provider>/callback`.
-Sign-in buttons appear on `/login` only for providers that have both variables set.
+For local tests use `http://localhost:3000/api/auth/oauth/google/callback`.
+The Google button appears on `/login` only when both variables are set.
 
 ## Security
 

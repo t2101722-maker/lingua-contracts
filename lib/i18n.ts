@@ -120,8 +120,6 @@ export type Dict = {
     errorGeneric: string;
     oauthOr: string;
     oauthGoogle: string;
-    oauthGithub: string;
-    oauthYandex: string;
     errorOauthUnavailable: string;
     errorOauthFailed: string;
     errorOauthConflict: string;
@@ -561,8 +559,6 @@ const en: Dict = {
     errorGeneric: "Something went wrong. Try again.",
     oauthOr: "or continue with",
     oauthGoogle: "Continue with Google",
-    oauthGithub: "Continue with GitHub",
-    oauthYandex: "Continue with Yandex",
     errorOauthUnavailable:
       "This sign-in method is not set up yet. Use email and password.",
     errorOauthFailed:
@@ -611,7 +607,7 @@ const en: Dict = {
     deleteAccountCancel: "Cancel",
     deleteAccountWorking: "Deleting...",
     deleteAccountOauthHint:
-      "This account has no password (you sign in through Google, GitHub or Yandex). Type DELETE to confirm.",
+      "This account has no password (you sign in with Google). Type DELETE to confirm.",
     securityTitle: "Account security",
     securitySubtitle:
       "A few steps that keep your contracts and invoices private.",
@@ -628,7 +624,7 @@ const en: Dict = {
     changingPassword: "Saving...",
     passwordChanged: "Password saved. Other devices are signed out.",
     passwordSetHint:
-      "You sign in through Google, GitHub or Yandex. Set a password to also sign in with email.",
+      "You sign in with Google. Set a password to also sign in with email.",
     logoutAll: "Sign out on all devices",
     logoutAllWorking: "Signing out...",
   },
@@ -1020,8 +1016,6 @@ const ru: Dict = {
     errorGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
     oauthOr: "или войдите через",
     oauthGoogle: "Войти через Google",
-    oauthGithub: "Войти через GitHub",
-    oauthYandex: "Войти через Яндекс",
     errorOauthUnavailable:
       "Этот способ входа ещё не настроен. Войдите по email и паролю.",
     errorOauthFailed: "Не удалось войти через сервис. Попробуйте ещё раз.",
@@ -1069,7 +1063,7 @@ const ru: Dict = {
     deleteAccountCancel: "Отмена",
     deleteAccountWorking: "Удаляем...",
     deleteAccountOauthHint:
-      "У этого аккаунта нет пароля (вы входите через Google, GitHub или Яндекс). Введите DELETE для подтверждения.",
+      "У этого аккаунта нет пароля (вы входите через Google). Введите DELETE для подтверждения.",
     securityTitle: "Безопасность аккаунта",
     securitySubtitle:
       "Несколько шагов, которые держат ваши контракты и счета под замком.",
@@ -1086,7 +1080,7 @@ const ru: Dict = {
     changingPassword: "Сохраняем...",
     passwordChanged: "Пароль сохранён. Остальные устройства вышли из аккаунта.",
     passwordSetHint:
-      "Вы входите через Google, GitHub или Яндекс. Задайте пароль, чтобы входить ещё и по email.",
+      "Вы входите через Google. Задайте пароль, чтобы входить ещё и по email.",
     logoutAll: "Выйти на всех устройствах",
     logoutAllWorking: "Выходим...",
   },
@@ -1479,8 +1473,6 @@ const kk: Dict = {
     errorGeneric: "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
     oauthOr: "немесе мыналар арқылы кіріңіз",
     oauthGoogle: "Google арқылы кіру",
-    oauthGithub: "GitHub арқылы кіру",
-    oauthYandex: "Яндекс арқылы кіру",
     errorOauthUnavailable:
       "Бұл кіру тәсілі әзірге бапталмаған. Email және құпиясөзбен кіріңіз.",
     errorOauthFailed: "Сервис арқылы кіру мүмкін болмады. Қайталап көріңіз.",
@@ -1528,7 +1520,7 @@ const kk: Dict = {
     deleteAccountCancel: "Болдырмау",
     deleteAccountWorking: "Жойылуда...",
     deleteAccountOauthHint:
-      "Бұл аккаунттың құпиясөзі жоқ (Google, GitHub немесе Яндекс арқылы кіресіз). Растау үшін DELETE деп жазыңыз.",
+      "Бұл аккаунттың құпиясөзі жоқ (Google арқылы кіресіз). Растау үшін DELETE деп жазыңыз.",
     securityTitle: "Аккаунт қауіпсіздігі",
     securitySubtitle:
       "Шартномаларыңыз бен шоттарыңызды қорғайтын бірнеше қадам.",
@@ -1545,7 +1537,7 @@ const kk: Dict = {
     changingPassword: "Сақталуда...",
     passwordChanged: "Құпиясөз сақталды. Басқа құрылғылар аккаунттан шықты.",
     passwordSetHint:
-      "Сіз Google, GitHub немесе Яндекс арқылы кіресіз. Email арқылы да кіру үшін құпиясөз орнатыңыз.",
+      "Сіз Google арқылы кіресіз. Email арқылы да кіру үшін құпиясөз орнатыңыз.",
     logoutAll: "Барлық құрылғыдан шығу",
     logoutAllWorking: "Шығуда...",
   },

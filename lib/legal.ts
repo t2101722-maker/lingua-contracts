@@ -45,7 +45,7 @@ const privacyRu: LegalDoc = {
         "Данные контрактов и счетов, которые вы вводите: имена, реквизиты, суммы, описание работ, даты.",
         "Технические данные: IP-адрес и время запросов — нужны для защиты от спама и подбора паролей.",
         "Случайный идентификатор сессии в защищённой cookie — чтобы вы оставались в аккаунте.",
-        "Если вы входите через Google, GitHub или Яндекс — подтверждённый email, имя и фото профиля. Пароль от этих сервисов мы не получаем.",
+        "Если вы входите через Google — подтверждённый email, имя и фото профиля. Пароль от Google мы не получаем.",
       ],
     },
     {
@@ -90,7 +90,7 @@ const privacyRu: LegalDoc = {
       paragraphs: [
         "Данные хранятся, пока существует ваш аккаунт. В кабинете есть кнопка «Удалить аккаунт»: после ввода пароля аккаунт, все контракты, счета, сессии и заявки, привязанные к аккаунту, удаляются сразу и безвозвратно.",
         "Cookie и черновики в браузере можно удалить в настройках браузера в любой момент.",
-        "Для аккаунтов без пароля (вход через Google, GitHub или Яндекс) удаление подтверждается словом DELETE.",
+        "Для аккаунтов без пароля (вход через Google) удаление подтверждается словом DELETE.",
       ],
     },
     {
@@ -150,7 +150,7 @@ const privacyEn: LegalDoc = {
         "Contract and invoice data you enter: names, details, amounts, work description, dates.",
         "Technical data: IP address and request time — used to stop spam and password guessing.",
         "A random session identifier in a secure cookie — to keep you signed in.",
-        "If you sign in with Google, GitHub or Yandex — a verified email, name and profile photo. We never receive the password for those services.",
+        "If you sign in with Google — a verified email, name and profile photo. We never receive your Google password.",
       ],
     },
     {
@@ -195,7 +195,7 @@ const privacyEn: LegalDoc = {
       paragraphs: [
         "Data is kept while your account exists. The account page has a “Delete account” button: after you enter your password, the account, all contracts, invoices and sessions are deleted at once and cannot be restored.",
         "You can clear cookies and drafts in your browser settings at any time.",
-        "For accounts without a password (Google, GitHub or Yandex sign-in), deletion is confirmed by typing DELETE.",
+        "For accounts without a password (Google sign-in), deletion is confirmed by typing DELETE.",
       ],
     },
     {
@@ -255,7 +255,7 @@ const privacyKk: LegalDoc = {
         "Сіз енгізген шартнома мен шот деректері: есімдер, деректемелер, сомалар, жұмыс сипаттамасы, күндер.",
         "Техникалық деректер: IP-мекенжай мен сұраныс уақыты — спам мен құпиясөзді болжаудан қорғау үшін.",
         "Қорғалған cookie ішіндегі кездейсоқ сессия идентификаторы — аккаунтта қалуыңыз үшін.",
-        "Google, GitHub немесе Яндекс арқылы кірсеңіз — расталған email, атыңыз және профиль суреті. Ол сервистердің құпиясөзін біз алмаймыз.",
+        "Google арқылы кірсеңіз — расталған email, атыңыз және профиль суреті. Google құпиясөзін біз алмаймыз.",
       ],
     },
     {
@@ -300,7 +300,7 @@ const privacyKk: LegalDoc = {
       paragraphs: [
         "Деректер аккаунтыңыз бар кезде сақталады. Кабинетте «Аккаунтты жою» түймесі бар: құпиясөзді енгізгеннен кейін аккаунт, барлық шартномалар, шоттар және сессиялар бірден және қайтарымсыз жойылады.",
         "Cookie файлдары мен браузердегі жобаларды браузер параметрлерінен кез келген уақытта өшіруге болады.",
-        "Құпиясөзі жоқ аккаунттарда (Google, GitHub немесе Яндекс арқылы кіру) жою DELETE сөзімен расталады.",
+        "Құпиясөзі жоқ аккаунттарда (Google арқылы кіру) жою DELETE сөзімен расталады.",
       ],
     },
     {
@@ -372,7 +372,7 @@ const termsRu: LegalDoc = {
         "Не передавайте пароль другим людям. Вы отвечаете за действия, сделанные через ваш аккаунт.",
         "Используйте сложный пароль: минимум 8 символов, буквы и цифры или символы, без простых сочетаний.",
         "Один человек — один аккаунт. Запрещено создавать аккаунты автоматически и массово.",
-        "Вход через Google, GitHub или Яндекс возможен без пароля. Вы отвечаете за безопасность своих аккаунтов в этих сервисах.",
+        "Вход через Google возможен без пароля. Вы отвечаете за безопасность своего аккаунта Google.",
       ],
     },
     {
@@ -454,7 +454,7 @@ const termsEn: LegalDoc = {
         "Do not share your password. You are responsible for actions made through your account.",
         "Use a strong password: at least 8 characters, letters plus digits or symbols, no trivial combinations.",
         "One person — one account. Automated or bulk account creation is not allowed.",
-        "Google, GitHub or Yandex sign-in works without a password. You are responsible for the security of your accounts at those services.",
+        "Google sign-in works without a password. You are responsible for the security of your Google account.",
       ],
     },
     {
@@ -536,7 +536,7 @@ const termsKk: LegalDoc = {
         "Құпиясөзді басқаларға бермеңіз. Аккаунтыңыз арқылы жасалған әрекеттерге өзіңіз жауап бересіз.",
         "Күрделі құпиясөз қолданыңыз: кемінде 8 таңба, әріптер мен цифрлар немесе таңбалар, қарапайым тіркестерсіз.",
         "Бір адам — бір аккаунт. Аккаунттарды автоматты түрде жаппай жасауға болмайды.",
-        "Google, GitHub немесе Яндекс арқылы құпиясөзсіз кіруге болады. Ол сервистердегі аккаунттарыңыздың қауіпсіздігіне өзіңіз жауап бересіз.",
+        "Google арқылы құпиясөзсіз кіруге болады. Google аккаунтыңыздың қауіпсіздігіне өзіңіз жауап бересіз.",
       ],
     },
     {
@@ -639,9 +639,9 @@ const securityRu: LegalDoc = {
       ],
     },
     {
-      heading: "5. Вход через Google, GitHub и Яндекс",
+      heading: "5. Вход через Google",
       paragraphs: [
-        "При входе через сервис мы получаем только подтверждённый email, имя и фото профиля. Пароль от Google, GitHub или Яндекса мы не получаем. Новый аккаунт создаётся только после того, как сервис подтвердил email.",
+        "При входе через Google мы получаем только подтверждённый email, имя и фото профиля. Пароль от Google мы не получаем. Новый аккаунт создаётся только после того, как Google подтвердил email.",
         "Если на этот email уже есть аккаунт с паролем, автоматическое связывание не происходит. Войдите по паролю — это защищает от захвата чужого аккаунта.",
       ],
     },
@@ -705,9 +705,9 @@ const securityEn: LegalDoc = {
       ],
     },
     {
-      heading: "5. Sign-in with Google, GitHub and Yandex",
+      heading: "5. Sign-in with Google",
       paragraphs: [
-        "When you sign in through a service we receive only a verified email, name and profile photo. We never receive your Google, GitHub or Yandex password. A new account is created only after the service confirms the email.",
+        "When you sign in with Google we receive only a verified email, name and profile photo. We never receive your Google password. A new account is created only after Google confirms the email.",
         "If this email already has a password account, we do not link it automatically. Sign in with your password — this prevents account takeover.",
       ],
     },
@@ -771,9 +771,9 @@ const securityKk: LegalDoc = {
       ],
     },
     {
-      heading: "5. Google, GitHub және Яндекс арқылы кіру",
+      heading: "5. Google арқылы кіру",
       paragraphs: [
-        "Сервис арқылы кіргенде біз тек расталған email, атыңызды және профиль суретін аламыз. Google, GitHub немесе Яндекс құпиясөзін алмаймыз. Жаңа аккаунт сервис email-ді растағаннан кейін ғана жасалады.",
+        "Google арқылы кіргенде біз тек расталған email, атыңызды және профиль суретін аламыз. Google құпиясөзін алмаймыз. Жаңа аккаунт Google email-ді растағаннан кейін ғана жасалады.",
         "Бұл email-ге құпиясөзді аккаунт бар болса, автоматты түрде байланыстырмаймыз. Құпиясөзбен кіріңіз — бұл біреудің аккаунтын басып алудан қорғайды.",
       ],
     },

@@ -33,25 +33,6 @@ function GoogleIcon() {
   );
 }
 
-function GithubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-current">
-      <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.58A12 12 0 0 0 12 .5z" />
-    </svg>
-  );
-}
-
-function YandexIcon() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FC3F1D] text-[10px] font-bold leading-none text-white"
-    >
-      Я
-    </span>
-  );
-}
-
 export default function AuthForm({
   locale,
   providers = [],
@@ -136,8 +117,6 @@ export default function AuthForm({
 
   const providerLabel: Record<OAuthProvider, string> = {
     google: t.oauthGoogle,
-    github: t.oauthGithub,
-    yandex: t.oauthYandex,
   };
 
   return (
@@ -188,13 +167,7 @@ export default function AuthForm({
                   href={`/api/auth/oauth/${p}?locale=${locale}`}
                   className="flex h-11 w-full items-center justify-center gap-2.5 rounded-lg border border-rule bg-white px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink/25 hover:bg-paper-deep"
                 >
-                  {p === "google" ? (
-                    <GoogleIcon />
-                  ) : p === "github" ? (
-                    <GithubIcon />
-                  ) : (
-                    <YandexIcon />
-                  )}
+                  <GoogleIcon />
                   {providerLabel[p]}
                 </a>
               ))}
