@@ -4,6 +4,15 @@
 
 :root {
   color-scheme: light;
+  --paper: #f7f3ec;
+  --paper-deep: #efe7da;
+  --ink: #1b1815;
+  --ink-soft: #4a433b;
+  --ink-faint: #7b7266;
+  --rule: #ded4c4;
+  --accent: #b4431f;
+  --accent-deep: #93351a;
+  --accent-tint: #f4e2d7;
 }
 
 html {
@@ -11,26 +20,79 @@ html {
 }
 
 body {
-  @apply bg-[#FAF9F6] text-neutral-900 antialiased;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 ::selection {
-  background: rgba(217, 119, 87, 0.25);
+  background: rgba(180, 67, 31, 0.2);
 }
 
-.hero-mesh {
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hero: warm paper light, no cool gradients */
+.hero-backdrop {
   background:
-    radial-gradient(50% 45% at 12% 0%, rgba(217, 119, 87, 0.14), transparent 70%),
-    radial-gradient(45% 45% at 88% 8%, rgba(99, 102, 241, 0.1), transparent 70%);
+    radial-gradient(55% 50% at 88% 0%, rgba(180, 67, 31, 0.1), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, rgba(180, 67, 31, 0.05), transparent 70%);
 }
 
-.gradient-text {
-  @apply text-[#C25E3D];
-}
-
-/* Contract preview: white paper */
+/* Contract preview: serif paper */
 .paper {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+/* Round notary-style seal used in the hero and closing panel */
+.stamp {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--accent);
+  font-family: var(--font-serif), Georgia, serif;
+  transform: rotate(-9deg);
+  text-align: center;
+  line-height: 1.05;
+}
+
+/* One gentle hero reveal; disabled for reduced motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-late {
+  animation-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Print: show only the contract preview */

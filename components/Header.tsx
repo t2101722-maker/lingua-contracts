@@ -15,44 +15,50 @@ export default function Header({
   const anchor = (id: string) => (base ? `/${locale}#${id}` : `#${id}`);
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-black/[0.06] bg-[#FAF9F6]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <header className="no-print sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2 font-semibold tracking-tight text-neutral-900"
+          className="flex items-center gap-2.5 text-ink"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-ink font-serif text-sm font-semibold text-paper">
             LC
           </span>
-          LinguaContracts
+          <span className="font-serif text-lg font-medium tracking-tight">
+            LinguaContracts
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm text-neutral-600 md:flex">
-          <a href={anchor("features")} className="transition hover:text-neutral-900">
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-7 text-sm text-ink-soft md:flex"
+        >
+          <a href={anchor("features")} className="transition-colors duration-150 hover:text-accent">
             {nav.features}
           </a>
-          <a href={anchor("how")} className="transition hover:text-neutral-900">
+          <a href={anchor("how")} className="transition-colors duration-150 hover:text-accent">
             {nav.how}
           </a>
-          <a href={anchor("pricing")} className="transition hover:text-neutral-900">
+          <a href={anchor("pricing")} className="transition-colors duration-150 hover:text-accent">
             {nav.pricing}
           </a>
-          <a href={anchor("faq")} className="transition hover:text-neutral-900">
+          <a href={anchor("faq")} className="transition-colors duration-150 hover:text-accent">
             {nav.faq}
           </a>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-lg border border-black/10 bg-white p-0.5 text-xs">
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center rounded-[3px] border border-rule bg-white p-0.5 text-xs">
             {locales.map((l) => (
               <Link
                 key={l}
                 href={`/${l}${base}`}
+                aria-current={l === locale ? "true" : undefined}
                 className={
-                  "rounded-md px-2 py-1 font-medium transition " +
+                  "rounded-[2px] px-2 py-1 font-medium transition-colors duration-150 " +
                   (l === locale
-                    ? "bg-neutral-900 text-white"
-                    : "text-neutral-500 hover:text-neutral-900")
+                    ? "bg-ink text-paper"
+                    : "text-ink-faint hover:text-ink")
                 }
               >
                 {langLabel[l]}
@@ -61,7 +67,7 @@ export default function Header({
           </div>
           <Link
             href={`/${locale}/builder`}
-            className="hidden rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 sm:inline-flex"
+            className="hidden rounded-[3px] bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors duration-150 hover:bg-accent sm:inline-flex"
           >
             {nav.cta}
           </Link>

@@ -21,8 +21,8 @@ const LANGS: { code: Locale; label: string }[] = [
 const CURRENCIES = ["USD", "EUR", "GBP", "KZT", "RUB"];
 
 const inputCls =
-  "w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20";
-const labelCls = "mb-1 block text-xs font-medium text-neutral-600";
+  "w-full rounded-[3px] border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/25";
+const labelCls = "mb-1.5 block text-xs font-medium text-ink-soft";
 
 function isoPlus(days: number): string {
   const d = new Date();
@@ -133,8 +133,8 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
         className="no-print space-y-6 lg:col-span-5"
         onSubmit={(e) => e.preventDefault()}
       >
-        <fieldset className="rounded-2xl border border-black/[0.07] bg-white p-5">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-[#C25E3D]">
+        <fieldset className="rounded-[3px] border border-rule bg-white p-5">
+          <legend className="px-1 font-serif text-sm italic text-accent">
             {t.groupYou}
           </legend>
           <div className="mt-3 space-y-4">
@@ -163,8 +163,8 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-black/[0.07] bg-white p-5">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-[#C25E3D]">
+        <fieldset className="rounded-[3px] border border-rule bg-white p-5">
+          <legend className="px-1 font-serif text-sm italic text-accent">
             {t.groupClient}
           </legend>
           <div className="mt-3 space-y-4">
@@ -193,8 +193,8 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-black/[0.07] bg-white p-5">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-[#C25E3D]">
+        <fieldset className="rounded-[3px] border border-rule bg-white p-5">
+          <legend className="px-1 font-serif text-sm italic text-accent">
             {t.groupDeal}
           </legend>
           <div className="mt-3 space-y-4">
@@ -252,8 +252,8 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-black/[0.07] bg-white p-5">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-[#C25E3D]">
+        <fieldset className="rounded-[3px] border border-rule bg-white p-5">
+          <legend className="px-1 font-serif text-sm italic text-accent">
             {t.groupPayment}
           </legend>
           <div className="mt-3 space-y-4">
@@ -281,7 +281,7 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
                   onChange={(e) => update("currency", e.target.value)}
                 >
                   {CURRENCIES.map((c) => (
-                    <option key={c} value={c} className="bg-white text-neutral-900">
+                    <option key={c} value={c} className="bg-white text-ink">
                       {c}
                     </option>
                   ))}
@@ -298,13 +298,13 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
                 value={input.paymentTerms}
                 onChange={(e) => update("paymentTerms", e.target.value as PaymentTerms)}
               >
-                <option value="split" className="bg-white text-neutral-900">
+                <option value="split" className="bg-white text-ink">
                   {t.terms.split}
                 </option>
-                <option value="delivery" className="bg-white text-neutral-900">
+                <option value="delivery" className="bg-white text-ink">
                   {t.terms.delivery}
                 </option>
-                <option value="monthly" className="bg-white text-neutral-900">
+                <option value="monthly" className="bg-white text-ink">
                   {t.terms.monthly}
                 </option>
               </select>
@@ -312,23 +312,23 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
 
-        <p className="text-xs text-neutral-500">{t.savedNote}</p>
+        <p className="text-xs text-ink-faint">{t.savedNote}</p>
       </form>
 
       {/* Preview */}
       <div className="lg:col-span-7">
         <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-black/10 bg-white p-1">
+          <div className="flex items-center gap-1 rounded-[3px] border border-rule bg-white p-1">
             {LANGS.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 onClick={() => setPreviewLocale(l.code)}
                 className={
-                  "rounded-md px-3 py-1.5 text-xs font-semibold transition " +
+                  "rounded-[2px] px-3 py-1.5 text-xs font-semibold transition-colors duration-150 " +
                   (previewLocale === l.code
-                    ? "bg-indigo-500 text-white"
-                    : "text-neutral-600 hover:text-neutral-900")
+                    ? "bg-ink text-paper"
+                    : "text-ink-faint hover:text-ink")
                 }
               >
                 {l.label}
@@ -340,28 +340,28 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={copy}
-              className="rounded-lg border border-black/10 bg-white px-3 py-2 text-xs font-medium text-neutral-700 transition hover:bg-neutral-50"
+              className="min-h-[36px] rounded-[3px] border border-rule bg-white px-3 py-2 text-xs font-medium text-ink-soft transition-colors duration-150 hover:border-ink/30 hover:text-ink"
             >
               {copied ? t.copied : t.copy}
             </button>
             <button
               type="button"
               onClick={print}
-              className="rounded-lg border border-black/10 bg-white px-3 py-2 text-xs font-medium text-neutral-700 transition hover:bg-neutral-50"
+              className="min-h-[36px] rounded-[3px] border border-rule bg-white px-3 py-2 text-xs font-medium text-ink-soft transition-colors duration-150 hover:border-ink/30 hover:text-ink"
             >
               {t.print}
             </button>
             <button
               type="button"
               onClick={download}
-              className="rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-neutral-700"
+              className="min-h-[36px] rounded-[3px] bg-ink px-3 py-2 text-xs font-medium text-paper transition-colors duration-150 hover:bg-accent"
             >
               {t.download}
             </button>
             <button
               type="button"
               onClick={reset}
-              className="rounded-lg border border-black/10 px-3 py-2 text-xs font-medium text-neutral-500 transition hover:text-neutral-900"
+              className="min-h-[36px] rounded-[3px] border border-transparent px-3 py-2 text-xs font-medium text-ink-faint transition-colors duration-150 hover:text-ink"
             >
               {t.reset}
             </button>
@@ -371,12 +371,12 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
         {ready ? (
           <div
             id="contract-print"
-            className="paper max-h-[75vh] overflow-auto rounded-2xl border border-black/[0.06] bg-white p-8 text-neutral-900 shadow-xl shadow-black/[0.05] sm:p-10"
+            className="paper max-h-[75vh] overflow-auto rounded-[3px] border border-rule bg-white p-8 text-ink shadow-[0_18px_40px_-24px_rgba(27,24,21,0.4)] sm:p-10"
           >
-            <h2 className="text-center text-xl font-bold tracking-wide">
+            <h2 className="text-center text-xl font-semibold tracking-wide">
               {doc.title}
             </h2>
-            <p className="mt-1 text-center text-xs text-slate-500">
+            <p className="mt-1 text-center text-xs text-ink-faint">
               № {doc.number} — {doc.dateLabel}: {doc.date}
             </p>
 
@@ -394,12 +394,12 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-8 text-sm">
-              <div className="border-t border-slate-800 pt-1">
+              <div className="border-t border-ink pt-1">
                 {doc.signatures.left}
                 <br />
                 {doc.signatureLabel}: ____________
               </div>
-              <div className="border-t border-slate-800 pt-1">
+              <div className="border-t border-ink pt-1">
                 {doc.signatures.right}
                 <br />
                 {doc.signatureLabel}: ____________
@@ -407,7 +407,7 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
             </div>
           </div>
         ) : (
-          <div className="h-[420px] animate-pulse rounded-2xl border border-black/[0.07] bg-white" />
+          <div className="h-[420px] animate-pulse rounded-[3px] border border-rule bg-white" />
         )}
       </div>
     </div>

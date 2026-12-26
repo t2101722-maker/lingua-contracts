@@ -16,14 +16,14 @@ export default async function BuilderPage({
   return (
     <div className="min-h-screen">
       <Header locale={locale} nav={d.nav} base="/builder" />
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h1 className="text-3xl font-bold tracking-tight text-neutral-900">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+        <h1 className="font-serif text-3xl font-medium tracking-[-0.01em] text-ink sm:text-4xl">
           {d.builder.title}
         </h1>
-        <p className="mt-2 max-w-2xl leading-relaxed text-neutral-600">
+        <p className="mt-2 max-w-2xl text-base leading-7 text-ink-soft">
           {d.builder.subtitle}
         </p>
-        <div className="mt-8">
+        <div className="mt-9">
           <ContractBuilder locale={locale} />
         </div>
       </main>

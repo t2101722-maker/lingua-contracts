@@ -45,22 +45,25 @@ export default function ProSignup({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="pro" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:px-6">
-      <div className="grid gap-10 rounded-3xl bg-neutral-900 p-8 text-white sm:p-12 lg:grid-cols-2 lg:items-center">
+    <section id="pro" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-8 sm:px-8 sm:py-10">
+      <div className="grid gap-10 rounded-[3px] bg-ink p-8 text-paper sm:p-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-neutral-200">
+          <p className="font-serif text-sm italic text-[#E8A18A]">
             {t.badge}
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+          </p>
+          <h2 className="mt-3 font-serif text-3xl font-medium leading-tight tracking-[-0.01em] sm:text-4xl">
             {t.title}
           </h2>
-          <p className="mt-3 max-w-lg leading-relaxed text-neutral-300">
+          <p className="mt-4 max-w-lg text-sm leading-7 text-paper/70">
             {t.subtitle}
           </p>
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+          <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
             {t.benefits.map((item) => (
-              <li key={item} className="flex items-center gap-2 text-sm text-neutral-200">
-                <IconCheck className="h-4 w-4 shrink-0 text-[#E8926F]" />
+              <li
+                key={item}
+                className="flex items-center gap-2.5 border-t border-paper/15 pt-2.5 text-sm text-paper/85"
+              >
+                <IconCheck className="h-4 w-4 shrink-0 text-[#E8A18A]" />
                 {item}
               </li>
             ))}
@@ -69,15 +72,16 @@ export default function ProSignup({ locale }: { locale: Locale }) {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10"
+          noValidate
+          className="rounded-[3px] border border-paper/15 bg-[#241F1B] p-5 sm:p-6"
         >
           <label
             htmlFor="pro-email"
-            className="block text-xs font-medium text-neutral-300"
+            className="block text-xs font-medium text-paper/70"
           >
             {t.emailLabel}
           </label>
-          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
             <input
               id="pro-email"
               type="email"
@@ -85,23 +89,34 @@ export default function ProSignup({ locale }: { locale: Locale }) {
               autoComplete="email"
               placeholder={t.emailPlaceholder}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-white px-3 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition focus:border-[#E8926F] focus:ring-2 focus:ring-[#E8926F]/30"
+              aria-invalid={status === "error"}
+              aria-describedby={status === "error" ? "pro-email-error" : undefined}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (status === "error") setStatus("idle");
+              }}
+              className="w-full rounded-[3px] border border-transparent bg-paper px-3.5 py-2.5 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-[#E8A18A] focus:ring-2 focus:ring-[#E8A18A]/40"
             />
             <button
               type="submit"
               disabled={status === "sending"}
-              className="shrink-0 rounded-lg bg-[#D97757] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C96545] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[3px] bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#C24E27] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "sending" ? t.sending : t.button}
             </button>
           </div>
 
           {status === "success" && (
-            <p className="mt-3 text-sm text-emerald-300">{t.success}</p>
+            <p role="status" className="mt-3 text-sm text-emerald-300">
+              {t.success}
+            </p>
           )}
           {status === "error" && (
-            <p className="mt-3 text-sm text-red-300">
+            <p
+              id="pro-email-error"
+              role="alert"
+              className="mt-3 text-sm text-red-300"
+            >
               {t.error}{" "}
               <a
                 href={`mailto:${OWNER_EMAIL}`}
@@ -112,7 +127,7 @@ export default function ProSignup({ locale }: { locale: Locale }) {
             </p>
           )}
 
-          <p className="mt-3 text-xs text-neutral-400">{t.note}</p>
+          <p className="mt-3 text-xs leading-5 text-paper/55">{t.note}</p>
         </form>
       </div>
     </section>
