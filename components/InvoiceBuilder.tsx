@@ -31,7 +31,7 @@ type InitialInvoice = {
   input: InvoiceInput;
 };
 
-type SaveState = "idle" | "saving" | "saved" | "error" | "auth";
+type SaveState = "idle" | "saving" | "saved" | "error" | "auth" | "limit";
 
 function sampleInvoice(locale: Locale): InvoiceInput {
   const s = getDict(locale).builder.sample;
@@ -80,7 +80,7 @@ export default function InvoiceBuilder({
 
   function update<K extends keyof InvoiceInput>(key: K, value: InvoiceInput[K]) {
     setInput((prev) => ({ ...prev, [key]: value }));
-    if (saveState === "saved" || saveState === "error") setSaveState("idle");
+    if (saveState === "saved" || saveState === "error" || saveState === "limit") setSaveState("idle");
   }
 
   function updateItem(index: number, key: "description" | "qty" | "price", value: string) {
@@ -157,6 +157,10 @@ export default function InvoiceBuilder({
       });
       if (res.status === 401) {
         setSaveState("auth");
+        return;
+      }
+      if (res.status === 402) {
+        setSaveState("limit");
         return;
       }
       if (!res.ok) {
@@ -523,6 +527,17 @@ export default function InvoiceBuilder({
                 className="font-medium text-accent underline underline-offset-2"
               >
                 {acc.login}
+              </Link>
+            </span>
+          )}
+          {saveState === "limit" && (
+            <span className="text-ink-soft">
+              {acc.planLimit}{" "}
+              <Link
+                href={`/${locale}#pro`}
+                className="font-medium text-accent underline underline-offset-2"
+              >
+                {acc.seePro}
               </Link>
             </span>
           )}

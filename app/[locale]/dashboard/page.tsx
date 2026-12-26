@@ -9,6 +9,7 @@ import DeleteAccountButton from "@/components/DeleteAccountButton";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { FREE_LIMITS, isPro } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
 
@@ -106,6 +107,12 @@ export default async function DashboardPage({
     dbError = true;
   }
 
+  const pro = isPro(user.plan);
+  const limitReached =
+    !pro &&
+    (contracts.length >= FREE_LIMITS.contracts ||
+      invoices.length >= FREE_LIMITS.invoices);
+
   const statusLabel: Record<string, string> = {
     draft: t.statusDraft,
     sent: t.statusSent,
@@ -150,6 +157,18 @@ export default async function DashboardPage({
             </p>
           )}
 
+          {limitReached && (
+            <p className="mt-8 rounded-xl border border-rule bg-white px-4 py-3 text-sm text-ink-soft">
+              {t.planLimit}{" "}
+              <Link
+                href={`/${locale}#pro`}
+                className="font-medium text-accent underline underline-offset-2"
+              >
+                {t.seePro}
+              </Link>
+            </p>
+          )}
+
           {/* Contracts */}
           <section className="mt-12">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -157,6 +176,7 @@ export default async function DashboardPage({
                 {t.contractsTitle}
                 <span className="ml-2 text-sm font-normal text-ink-faint">
                   {contracts.length}
+                  {pro ? "" : ` / ${FREE_LIMITS.contracts}`}
                 </span>
               </h2>
               <Link
@@ -221,6 +241,7 @@ export default async function DashboardPage({
                 {t.invoicesTitle}
                 <span className="ml-2 text-sm font-normal text-ink-faint">
                   {invoices.length}
+                  {pro ? "" : ` / ${FREE_LIMITS.invoices}`}
                 </span>
               </h2>
               <Link

@@ -129,6 +129,8 @@ export type Dict = {
     saveError: string;
     loginToSave: string;
     login: string;
+    planLimit: string;
+    seePro: string;
     deleteAccountTitle: string;
     deleteAccountText: string;
     deleteAccountButton: string;
@@ -288,8 +290,8 @@ const en: Dict = {
         text: "Parties, subject, price, deadlines, confidentiality and dispute resolution. Every section has its place.",
       },
       {
-        title: "Invoices in one click",
-        text: "Add an invoice to the contract and get a clean document for the client's accounting.",
+        title: "Client invoice",
+        text: "Create an invoice with your details and line items, then download it or print it as a PDF.",
       },
       {
         title: "Print or save as PDF",
@@ -326,7 +328,7 @@ const en: Dict = {
   pricing: {
     title: "Simple pricing",
     subtitle: "Start for free. Upgrade when you win your first foreign client.",
-    note: "Prices in USD. Local payment methods for the CIS and Kazakhstan are coming in the next release.",
+    note: "Prices in USD. We turn on Pro manually after a request and reply by email within one day.",
     plans: [
       {
         name: "Free",
@@ -334,10 +336,10 @@ const en: Dict = {
         period: "forever",
         desc: "To try the builder",
         features: [
-          "1 contract per month",
+          "Up to 3 saved contracts and 3 saved invoices",
           "All 3 languages",
-          "Download as file and PDF",
-          "No registration needed",
+          "Download as file, print or save as PDF",
+          "Builder works without registration",
         ],
         cta: "Try for free",
       },
@@ -347,26 +349,12 @@ const en: Dict = {
         period: "per month",
         desc: "For an active freelancer",
         features: [
-          "Unlimited contracts",
-          "Invoices",
-          "Contract history in one place",
+          "Unlimited contracts and invoices",
+          "History in one place",
           "Email support",
         ],
         cta: "Start Pro",
         popular: "Popular",
-      },
-      {
-        name: "Business",
-        price: "$49",
-        period: "per month",
-        desc: "For teams and agencies",
-        features: [
-          "Everything in Pro",
-          "Up to 5 team members",
-          "Your logo in documents",
-          "Priority support",
-        ],
-        cta: "Start Business",
       },
     ],
   },
@@ -383,10 +371,9 @@ const en: Dict = {
     error: "Could not send. Write to us directly:",
     note: "No spam. We use your email only to open Pro access.",
     benefits: [
-      "Unlimited contracts",
-      "Invoices",
+      "Unlimited contracts and invoices",
       "Contract history",
-      "Priority support",
+      "Email support",
     ],
   },
   faq: {
@@ -406,7 +393,7 @@ const en: Dict = {
       },
       {
         q: "How do I pay for Pro?",
-        a: "Card payments and local payment methods for the CIS and Kazakhstan will be added in the next release. Until then, write to us and we will enable Pro manually.",
+        a: "For now we turn on Pro manually: leave a request on this page or email us, and we reply within one day with payment details. Online card payment will come later.",
       },
       {
         q: "Is my data safe?",
@@ -491,6 +478,9 @@ const en: Dict = {
     saveError: "Could not save. Try again.",
     loginToSave: "Sign in to save to your account:",
     login: "Sign in",
+    planLimit:
+      "The Free plan keeps up to 3 saved contracts and 3 invoices. Pro removes this limit.",
+    seePro: "See Pro",
     deleteAccountTitle: "Delete account",
     deleteAccountText:
       "This removes your account, contracts, invoices and sessions at once. This cannot be undone.",
@@ -657,8 +647,8 @@ const ru: Dict = {
         text: "Стороны, предмет, цена, сроки, конфиденциальность и разрешение споров. У каждого раздела своё место.",
       },
       {
-        title: "Счёт в один клик",
-        text: "Добавьте счёт к договору и получите аккуратный документ для бухгалтерии клиента.",
+        title: "Счёт для клиента",
+        text: "Создайте счёт с вашими реквизитами и позициями, скачайте файлом или распечатайте в PDF.",
       },
       {
         title: "Печать или PDF",
@@ -695,7 +685,7 @@ const ru: Dict = {
   pricing: {
     title: "Простые цены",
     subtitle: "Начните бесплатно. Переходите на платный тариф, когда найдёте первого зарубежного клиента.",
-    note: "Цены в долларах США. Оплата картой и местными способами для СНГ и Казахстана появится в следующем обновлении.",
+    note: "Цены в USD. Pro включаем вручную после заявки — ответим на email в течение дня.",
     plans: [
       {
         name: "Free",
@@ -703,10 +693,10 @@ const ru: Dict = {
         period: "навсегда",
         desc: "Чтобы попробовать конструктор",
         features: [
-          "1 контракт в месяц",
+          "До 3 сохранённых контрактов и 3 счетов",
           "Все 3 языка",
-          "Скачивание файлом и PDF",
-          "Без регистрации",
+          "Скачивание файлом, печать и PDF",
+          "Конструктор без регистрации",
         ],
         cta: "Попробовать бесплатно",
       },
@@ -716,26 +706,12 @@ const ru: Dict = {
         period: "в месяц",
         desc: "Для активного фрилансера",
         features: [
-          "Контракты без ограничений",
-          "Счета",
-          "История контрактов в одном месте",
+          "Контракты и счета без ограничений",
+          "История в одном месте",
           "Поддержка по email",
         ],
         cta: "Начать Pro",
         popular: "Популярный",
-      },
-      {
-        name: "Business",
-        price: "$49",
-        period: "в месяц",
-        desc: "Для команд и агентств",
-        features: [
-          "Всё из Pro",
-          "До 5 участников команды",
-          "Ваш логотип в документах",
-          "Приоритетная поддержка",
-        ],
-        cta: "Начать Business",
       },
     ],
   },
@@ -752,10 +728,9 @@ const ru: Dict = {
     error: "Не получилось отправить. Напишите нам напрямую:",
     note: "Без спама. Email нужен только чтобы открыть доступ к Pro.",
     benefits: [
-      "Контракты без ограничений",
-      "Счета",
+      "Контракты и счета без ограничений",
       "История контрактов",
-      "Приоритетная поддержка",
+      "Поддержка по email",
     ],
   },
   faq: {
@@ -775,7 +750,7 @@ const ru: Dict = {
       },
       {
         q: "Как оплатить Pro?",
-        a: "Оплата картой и местные способы оплаты для СНГ и Казахстана появятся в следующем обновлении. До этого напишите нам — мы включим Pro вручную.",
+        a: "Пока мы включаем Pro вручную: оставьте заявку на этой странице или напишите на почту — ответим в течение дня и пришлём реквизиты для оплаты. Оплата картой онлайн появится позже.",
       },
       {
         q: "Мои данные в безопасности?",
@@ -860,6 +835,9 @@ const ru: Dict = {
     saveError: "Не удалось сохранить. Попробуйте ещё раз.",
     loginToSave: "Войдите, чтобы сохранять в кабинете:",
     login: "Войти",
+    planLimit:
+      "На бесплатном тарифе хранится до 3 контрактов и 3 счетов. Pro снимает это ограничение.",
+    seePro: "Перейти к Pro",
     deleteAccountTitle: "Удалить аккаунт",
     deleteAccountText:
       "Аккаунт, контракты, счета и сессии удалятся сразу. Отменить это будет нельзя.",
@@ -1027,8 +1005,8 @@ const kk: Dict = {
         text: "Тараптар, мәміле пәні, бағасы, мерзімдер, құпиялылық және дауларды шешу. Әр бөлімнің өз орны бар.",
       },
       {
-        title: "Шот-фактура бір басумен",
-        text: "Шартномаға шот қосыңыз және клиенттің бухгалтериясына таза құжат алыңыз.",
+        title: "Клиентке шот-фактура",
+        text: "Деректемелеріңіз бен тармақтарыңызбен шот жасап, файл етіп жүктеңіз немесе PDF етіп басып шығарыңыз.",
       },
       {
         title: "Басып шығару немесе PDF",
@@ -1065,7 +1043,7 @@ const kk: Dict = {
   pricing: {
     title: "Қарапайым бағалар",
     subtitle: "Тегін бастаңыз. Алғашқы шетелдік клиентті жеңгенде жаңартыңыз.",
-    note: "Бағалар АҚШ долларында. Картамен және ТМД мен Қазақстанның жергілікті төлем әдістерімен төлеу келесі жаңартуда қосылады.",
+    note: "Бағалар АҚШ долларында. Pro-ды өтінімнен кейін қолмен қосамыз — бір күн ішінде email арқылы жауап береміз.",
     plans: [
       {
         name: "Free",
@@ -1073,10 +1051,10 @@ const kk: Dict = {
         period: "мәңгі",
         desc: "Құрастырушыны сынау үшін",
         features: [
-          "Айына 1 шартнома",
+          "Тарихта 3 шартнома және 3 шот",
           "Барлық 3 тіл",
-          "Файл және PDF жүктеу",
-          "Тіркелу қажет емес",
+          "Файл етіп жүктеу, басып шығару және PDF",
+          "Құрастырушы тіркелусіз",
         ],
         cta: "Тегін сынау",
       },
@@ -1086,26 +1064,12 @@ const kk: Dict = {
         period: "айына",
         desc: "Белсенді фрилансер үшін",
         features: [
-          "Шексіз шартнома",
-          "Шот-фактуралар",
-          "Шартнома тарихы бір жерде",
+          "Шексіз шартнома мен шот",
+          "Тарих бір жерде",
           "Email қолдауы",
         ],
         cta: "Pro бастау",
         popular: "Танымал",
-      },
-      {
-        name: "Business",
-        price: "$49",
-        period: "айына",
-        desc: "Командалар мен агенттіктер үшін",
-        features: [
-          "Pro-дағының бәрі",
-          "5 команда мүшесіне дейін",
-          "Құжаттарда сіздің логотип",
-          "Басым қолдау",
-        ],
-        cta: "Business бастау",
       },
     ],
   },
@@ -1122,10 +1086,9 @@ const kk: Dict = {
     error: "Жіберу мүмкін болмады. Бізге тікелей жазыңыз:",
     note: "Спам жоқ. Email тек Pro қолжетімділігін ашу үшін керек.",
     benefits: [
-      "Шексіз шартномалар",
-      "Шот-фактуралар",
+      "Шексіз шартнома мен шот",
       "Шартнома тарихы",
-      "Басым қолдау",
+      "Email қолдауы",
     ],
   },
   faq: {
@@ -1145,7 +1108,7 @@ const kk: Dict = {
       },
       {
         q: "Pro үшін қалай төлеймін?",
-        a: "Картамен және ТМД мен Қазақстанның жергілікті төлем әдістерімен төлеу келесі жаңартуда қосылады. Оған дейін бізге жазыңыз — Pro-ды қолмен қосамыз.",
+        a: "Әзірге Pro-ды қолмен қосамыз: осы бетте өтінім қалдырыңыз немесе поштаға жазыңыз — бір күн ішінде жауап беріп, төлем деректемелерін жібереміз. Картамен онлайн төлеу кейінірек қосылады.",
       },
       {
         q: "Деректерім қауіпсіз бе?",
@@ -1230,6 +1193,9 @@ const kk: Dict = {
     saveError: "Сақтау мүмкін болмады. Қайталаңыз.",
     loginToSave: "Кабинетте сақтау үшін кіріңіз:",
     login: "Кіру",
+    planLimit:
+      "Тегін тарифте 3 шартнома және 3 шот сақталады. Pro бұл шектеуді алып тастайды.",
+    seePro: "Pro-ға өту",
     deleteAccountTitle: "Аккаунтты жою",
     deleteAccountText:
       "Аккаунт, шартномалар, шоттар және сессиялар бірден жойылады. Бұны қайтару мүмкін емес.",

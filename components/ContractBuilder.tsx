@@ -31,7 +31,7 @@ type InitialContract = {
   input: ContractInput;
 };
 
-type SaveState = "idle" | "saving" | "saved" | "error" | "auth";
+type SaveState = "idle" | "saving" | "saved" | "error" | "auth" | "limit";
 
 function isoPlus(days: number): string {
   const d = new Date();
@@ -113,7 +113,7 @@ export default function ContractBuilder({
 
   function update<K extends keyof ContractInput>(key: K, value: ContractInput[K]) {
     setInput((prev) => ({ ...prev, [key]: value }));
-    if (saveState === "saved" || saveState === "error") setSaveState("idle");
+    if (saveState === "saved" || saveState === "error" || saveState === "limit") setSaveState("idle");
   }
 
   function download() {
@@ -169,6 +169,10 @@ export default function ContractBuilder({
       });
       if (res.status === 401) {
         setSaveState("auth");
+        return;
+      }
+      if (res.status === 402) {
+        setSaveState("limit");
         return;
       }
       if (!res.ok) {
@@ -466,6 +470,17 @@ export default function ContractBuilder({
                 className="font-medium text-accent underline underline-offset-2"
               >
                 {acc.login}
+              </Link>
+            </span>
+          )}
+          {saveState === "limit" && (
+            <span className="text-ink-soft">
+              {acc.planLimit}{" "}
+              <Link
+                href={`/${locale}#pro`}
+                className="font-medium text-accent underline underline-offset-2"
+              >
+                {acc.seePro}
               </Link>
             </span>
           )}

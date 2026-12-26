@@ -3,6 +3,7 @@ import { dbConfigured, ensureSchema, getDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { contractNumber, type ContractInput } from "@/lib/contract";
 import { cleanContractInput, cleanLocale } from "@/lib/validate";
+import { FREE_LIMITS, isPro } from "@/lib/plans";
 
 export const runtime = "nodejs";
 
@@ -51,6 +52,16 @@ export async function POST(req: Request) {
 
     await ensureSchema();
     const sql = getDb();
+
+    if (!isPro(user.plan)) {
+      const counted = (await sql`
+        SELECT count(*)::int AS n FROM contracts WHERE user_id = ${user.id}
+      `) as unknown as Array<{ n: number }>;
+      if ((counted[0]?.n ?? 0) >= FREE_LIMITS.contracts) {
+        return NextResponse.json({ error: "plan_limit" }, { status: 402 });
+      }
+    }
+
     const number = contractNumber(new Date());
     const rows = await sql`
       INSERT INTO contracts (user_id, number, locale, client_name, service, amount, currency, data)
