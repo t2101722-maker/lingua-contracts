@@ -15,35 +15,35 @@ export default function Header({
   const anchor = (id: string) => (base ? `/${locale}#${id}` : `#${id}`);
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-50 border-b border-black/[0.06] bg-[#FAF9F6]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2 font-semibold tracking-tight text-white"
+          className="flex items-center gap-2 font-semibold tracking-tight text-neutral-900"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-bold">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-bold text-white">
             LC
           </span>
           LinguaContracts
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-          <a href={anchor("features")} className="transition hover:text-white">
+        <nav className="hidden items-center gap-7 text-sm text-neutral-600 md:flex">
+          <a href={anchor("features")} className="transition hover:text-neutral-900">
             {nav.features}
           </a>
-          <a href={anchor("how")} className="transition hover:text-white">
+          <a href={anchor("how")} className="transition hover:text-neutral-900">
             {nav.how}
           </a>
-          <a href={anchor("pricing")} className="transition hover:text-white">
+          <a href={anchor("pricing")} className="transition hover:text-neutral-900">
             {nav.pricing}
           </a>
-          <a href={anchor("faq")} className="transition hover:text-white">
+          <a href={anchor("faq")} className="transition hover:text-neutral-900">
             {nav.faq}
           </a>
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5 text-xs">
+          <div className="flex items-center rounded-lg border border-black/10 bg-white p-0.5 text-xs">
             {locales.map((l) => (
               <Link
                 key={l}
@@ -51,8 +51,8 @@ export default function Header({
                 className={
                   "rounded-md px-2 py-1 font-medium transition " +
                   (l === locale
-                    ? "bg-indigo-500 text-white"
-                    : "text-slate-300 hover:text-white")
+                    ? "bg-neutral-900 text-white"
+                    : "text-neutral-500 hover:text-neutral-900")
                 }
               >
                 {langLabel[l]}
@@ -61,7 +61,7 @@ export default function Header({
           </div>
           <Link
             href={`/${locale}/builder`}
-            className="hidden rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-400 sm:inline-flex"
+            className="hidden rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-700 sm:inline-flex"
           >
             {nav.cta}
           </Link>

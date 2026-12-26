@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -11,17 +11,21 @@ html {
 }
 
 body {
-  @apply bg-slate-950 text-slate-100 antialiased;
+  @apply bg-[#FAF9F6] text-neutral-900 antialiased;
 }
 
-.hero-glow {
+::selection {
+  background: rgba(217, 119, 87, 0.25);
+}
+
+.hero-mesh {
   background:
-    radial-gradient(60% 50% at 50% 0%, rgba(99, 102, 241, 0.28), transparent 70%),
-    radial-gradient(40% 40% at 85% 20%, rgba(168, 85, 247, 0.18), transparent 70%);
+    radial-gradient(50% 45% at 12% 0%, rgba(217, 119, 87, 0.14), transparent 70%),
+    radial-gradient(45% 45% at 88% 8%, rgba(99, 102, 241, 0.1), transparent 70%);
 }
 
 .gradient-text {
-  @apply bg-gradient-to-r from-indigo-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent;
+  @apply text-[#C25E3D];
 }
 
 /* Contract preview: white paper */

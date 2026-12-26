@@ -47,6 +47,19 @@ export type Dict = {
   features: { title: string; subtitle: string; items: Feature[] };
   steps: { title: string; subtitle: string; items: Feature[] };
   pricing: { title: string; subtitle: string; note: string; plans: Plan[] };
+  lead: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    button: string;
+    sending: string;
+    success: string;
+    error: string;
+    note: string;
+    benefits: string[];
+  };
   faq: { title: string; items: QA[] };
   cta: { title: string; text: string; button: string };
   footer: { tagline: string; rights: string; note: string };
@@ -235,6 +248,25 @@ const en: Dict = {
         ],
         cta: "Start Business",
       },
+    ],
+  },
+  lead: {
+    badge: "Pro early access",
+    title: "Want unlimited contracts? Leave your email",
+    subtitle:
+      "We open Pro manually for the first users. Send your email and we will write to you within one day.",
+    emailLabel: "Your email",
+    emailPlaceholder: "you@example.com",
+    button: "Request Pro access",
+    sending: "Sending...",
+    success: "Thank you! We received your request and will write to you soon.",
+    error: "Could not send. Write to us directly:",
+    note: "No spam. We use your email only to open Pro access.",
+    benefits: [
+      "Unlimited contracts",
+      "Invoices",
+      "Contract history",
+      "Priority support",
     ],
   },
   faq: {
@@ -463,6 +495,25 @@ const ru: Dict = {
       },
     ],
   },
+  lead: {
+    badge: "Ранний доступ к Pro",
+    title: "Нужны контракты без ограничений? Оставьте email",
+    subtitle:
+      "Первым пользователям мы включаем Pro вручную. Оставьте email — напишем в течение дня.",
+    emailLabel: "Ваш email",
+    emailPlaceholder: "you@example.com",
+    button: "Запросить доступ к Pro",
+    sending: "Отправляем...",
+    success: "Спасибо! Мы получили заявку и скоро напишем вам.",
+    error: "Не получилось отправить. Напишите нам напрямую:",
+    note: "Без спама. Email нужен только чтобы открыть доступ к Pro.",
+    benefits: [
+      "Контракты без ограничений",
+      "Счета",
+      "История контрактов",
+      "Приоритетная поддержка",
+    ],
+  },
   faq: {
     title: "Вопросы и ответы",
     items: [
@@ -687,6 +738,25 @@ const kk: Dict = {
         ],
         cta: "Business бастау",
       },
+    ],
+  },
+  lead: {
+    badge: "Pro-ға ерте қолжетімділік",
+    title: "Шексіз шартномалар керек пе? Email қалдырыңыз",
+    subtitle:
+      "Алғашқы пайдаланушыларға Pro-ды қолмен қосамыз. Email қалдырыңыз — бір күн ішінде жазамыз.",
+    emailLabel: "Сіздің email",
+    emailPlaceholder: "you@example.com",
+    button: "Pro қолжетімділігін сұрау",
+    sending: "Жіберілуде...",
+    success: "Рахмет! Өтініміңізді алдық, жақын арада жазамыз.",
+    error: "Жіберу мүмкін болмады. Бізге тікелей жазыңыз:",
+    note: "Спам жоқ. Email тек Pro қолжетімділігін ашу үшін керек.",
+    benefits: [
+      "Шексіз шартномалар",
+      "Шот-фактуралар",
+      "Шартнома тарихы",
+      "Басым қолдау",
     ],
   },
   faq: {
