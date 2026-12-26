@@ -113,7 +113,7 @@ export default async function DashboardPage({
 
   return (
     <div className="min-h-screen">
-      <Header locale={locale} nav={d.nav} base="/dashboard" />
+      <Header locale={locale} nav={d.nav} base="/dashboard" section="dashboard" />
       <main className="relative overflow-hidden">
         <div
           className="glow-warm pointer-events-none absolute inset-x-0 top-0 h-64"

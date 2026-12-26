@@ -22,7 +22,7 @@ const LANGS: { code: Locale; label: string }[] = [
 const CURRENCIES = ["USD", "EUR", "GBP", "KZT", "RUB"];
 
 const inputCls =
-  "w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full min-w-0 rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20";
 const labelCls = "mb-1.5 block text-xs font-medium text-ink-soft";
 
 type InitialContract = {
@@ -271,7 +271,7 @@ export default function ContractBuilder({
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="startDate" className={labelCls}>
                   {t.startDate}
                 </label>
@@ -283,7 +283,7 @@ export default function ContractBuilder({
                   onChange={(e) => update("startDate", e.target.value)}
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="deadline" className={labelCls}>
                   {t.deadline}
                 </label>
@@ -317,7 +317,7 @@ export default function ContractBuilder({
           </legend>
           <div className="mt-3 space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="amount" className={labelCls}>
                   {t.amount}
                 </label>
@@ -329,7 +329,7 @@ export default function ContractBuilder({
                   onChange={(e) => update("amount", e.target.value)}
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="currency" className={labelCls}>
                   {t.currency}
                 </label>

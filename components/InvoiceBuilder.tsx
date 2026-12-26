@@ -22,7 +22,7 @@ const LANGS: { code: Locale; label: string }[] = [
 const CURRENCIES = ["USD", "EUR", "GBP", "KZT", "RUB"];
 
 const inputCls =
-  "w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full min-w-0 rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20";
 const labelCls = "mb-1.5 block text-xs font-medium text-ink-soft";
 
 type InitialInvoice = {
@@ -258,7 +258,7 @@ export default function InvoiceBuilder({
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="invIssue" className={labelCls}>
                   {t.issueDate}
                 </label>
@@ -270,7 +270,7 @@ export default function InvoiceBuilder({
                   onChange={(e) => update("issueDate", e.target.value)}
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="invDue" className={labelCls}>
                   {t.dueDate}
                 </label>
@@ -284,7 +284,7 @@ export default function InvoiceBuilder({
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="invCurrency" className={labelCls}>
                   {t.currency}
                 </label>
@@ -301,7 +301,7 @@ export default function InvoiceBuilder({
                   ))}
                 </select>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="invStatus" className={labelCls}>
                   {t.status}
                 </label>
@@ -348,8 +348,8 @@ export default function InvoiceBuilder({
                     onChange={(e) => updateItem(i, "description", e.target.value)}
                   />
                 </div>
-                <div className="mt-3 grid grid-cols-[1fr_1.2fr_auto] items-end gap-3">
-                  <div>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end">
+                  <div className="min-w-0">
                     <label htmlFor={`invQty${i}`} className={labelCls}>
                       {t.qty}
                     </label>
@@ -361,7 +361,7 @@ export default function InvoiceBuilder({
                       onChange={(e) => updateItem(i, "qty", e.target.value)}
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label htmlFor={`invPrice${i}`} className={labelCls}>
                       {t.price}
                     </label>
@@ -377,7 +377,7 @@ export default function InvoiceBuilder({
                     type="button"
                     onClick={() => removeItem(i)}
                     disabled={input.items.length <= 1}
-                    className="mb-0.5 min-h-[38px] rounded-full border border-transparent px-3 py-2 text-xs font-medium text-ink-faint transition-colors duration-150 hover:text-red-700 disabled:opacity-40"
+                    className="col-span-2 min-h-[38px] justify-self-start rounded-full border border-transparent px-3 py-2 text-xs font-medium text-ink-faint transition-colors duration-150 hover:text-red-700 disabled:opacity-40 sm:col-span-1 sm:mb-0.5 sm:justify-self-auto"
                   >
                     {t.removeItem}
                   </button>

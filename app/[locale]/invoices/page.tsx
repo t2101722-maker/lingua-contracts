@@ -54,7 +54,7 @@ export default async function InvoicesPage({
 
   return (
     <div className="min-h-screen">
-      <Header locale={locale} nav={d.nav} base="/invoices" />
+      <Header locale={locale} nav={d.nav} base="/invoices" section="invoices" />
       <main className="relative overflow-hidden">
         <div
           className="glow-warm pointer-events-none absolute inset-x-0 top-0 h-64"

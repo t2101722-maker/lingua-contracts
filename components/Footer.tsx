@@ -40,7 +40,7 @@ export default function Footer({
               </li>
               <li>
                 <Link href={`/${locale}/invoices`} className="hover:text-ink">
-                  {d.invoice.navLabel}
+                  {d.nav.invoices}
                 </Link>
               </li>
               <li>

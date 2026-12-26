@@ -31,6 +31,7 @@ export type Dict = {
     builder: string;
     cta: string;
     account: string;
+    invoices: string;
   };
   hero: {
     badge: string;
@@ -215,6 +216,7 @@ const en: Dict = {
     builder: "Contract builder",
     cta: "Create contract",
     account: "Account",
+    invoices: "Invoices",
   },
   hero: {
     badge: "For freelancers in the CIS and Kazakhstan",
@@ -563,6 +565,7 @@ const ru: Dict = {
     builder: "Конструктор контрактов",
     cta: "Создать контракт",
     account: "Кабинет",
+    invoices: "Счета",
   },
   hero: {
     badge: "Для фрилансеров СНГ и Казахстана",
@@ -912,6 +915,7 @@ const kk: Dict = {
     builder: "Шартнома құрастыру",
     cta: "Шартнома жасау",
     account: "Тіркелгі",
+    invoices: "Шот-фактуралар",
   },
   hero: {
     badge: "ТМД және Қазақстан фрилансерлері үшін",
