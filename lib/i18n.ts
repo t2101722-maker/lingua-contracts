@@ -30,6 +30,7 @@ export type Dict = {
     faq: string;
     builder: string;
     cta: string;
+    account: string;
   };
   hero: {
     badge: string;
@@ -63,6 +64,105 @@ export type Dict = {
   faq: { title: string; items: QA[] };
   cta: { title: string; text: string; button: string };
   footer: { tagline: string; rights: string; note: string };
+  account: {
+    loginTitle: string;
+    loginSubtitle: string;
+    registerTitle: string;
+    registerSubtitle: string;
+    tabLogin: string;
+    tabRegister: string;
+    email: string;
+    emailPh: string;
+    password: string;
+    passwordPh: string;
+    passwordHint: string;
+    submitLogin: string;
+    submitRegister: string;
+    submitting: string;
+    errorInvalidEmail: string;
+    errorWeakPassword: string;
+    errorEmailTaken: string;
+    errorBadCredentials: string;
+    errorRateLimited: string;
+    errorDb: string;
+    errorGeneric: string;
+    logout: string;
+    dashboardTitle: string;
+    dashboardSubtitle: string;
+    planLabel: string;
+    planFree: string;
+    contractsTitle: string;
+    invoicesTitle: string;
+    newContract: string;
+    newInvoice: string;
+    emptyContracts: string;
+    emptyInvoices: string;
+    open: string;
+    delete: string;
+    deleteConfirm: string;
+    colNumber: string;
+    colClient: string;
+    colAmount: string;
+    colDate: string;
+    colDue: string;
+    colStatus: string;
+    statusDraft: string;
+    statusSent: string;
+    statusPaid: string;
+    backToAccount: string;
+    invoicesLink: string;
+    save: string;
+    saving: string;
+    saved: string;
+    saveError: string;
+    loginToSave: string;
+    login: string;
+  };
+  invoice: {
+    navLabel: string;
+    title: string;
+    subtitle: string;
+    groupYou: string;
+    groupClient: string;
+    groupInvoice: string;
+    groupItems: string;
+    freelancerName: string;
+    freelancerDetails: string;
+    clientName: string;
+    clientDetails: string;
+    clientDetailsPh: string;
+    number: string;
+    issueDate: string;
+    dueDate: string;
+    currency: string;
+    status: string;
+    statusDraft: string;
+    statusSent: string;
+    statusPaid: string;
+    itemDesc: string;
+    itemDescPh: string;
+    qty: string;
+    price: string;
+    addItem: string;
+    removeItem: string;
+    paymentDetails: string;
+    paymentDetailsPh: string;
+    notes: string;
+    notesPh: string;
+    total: string;
+    save: string;
+    saving: string;
+    saved: string;
+    saveError: string;
+    loginToSave: string;
+    login: string;
+    download: string;
+    print: string;
+    copy: string;
+    copied: string;
+    reset: string;
+    savedNote: string;
+  };
   builder: {
     title: string;
     subtitle: string;
@@ -114,6 +214,7 @@ const en: Dict = {
     faq: "FAQ",
     builder: "Contract builder",
     cta: "Create contract",
+    account: "Account",
   },
   hero: {
     badge: "For freelancers in the CIS and Kazakhstan",
@@ -177,7 +278,7 @@ const en: Dict = {
       },
       {
         title: "Your data stays local",
-        text: "This version works in your browser. Your client data is not sent to any server.",
+        text: "Without an account the builder works in your browser. Your client data is not sent to any server.",
       },
       {
         title: "Free to start",
@@ -290,7 +391,7 @@ const en: Dict = {
       },
       {
         q: "Is my data safe?",
-        a: "In this version the builder works fully in your browser. The contract data is not sent to the server.",
+        a: "Without an account the builder works fully in your browser and the contract data is not sent to the server. With an account, contracts and invoices are stored in your personal history and only you can see them.",
       },
     ],
   },
@@ -302,7 +403,109 @@ const en: Dict = {
   footer: {
     tagline: "Multilingual contracts for freelancers in the CIS and Kazakhstan.",
     rights: "All rights reserved.",
-    note: "MVP version. Payments and accounts are coming soon.",
+    note: "Accounts, contract history and invoices are live.",
+  },
+  account: {
+    loginTitle: "Sign in to your account",
+    loginSubtitle: "Your contracts and invoices stay in one place.",
+    registerTitle: "Create a free account",
+    registerSubtitle:
+      "Save every contract and invoice and come back to them anytime.",
+    tabLogin: "Sign in",
+    tabRegister: "Create account",
+    email: "Email",
+    emailPh: "you@example.com",
+    password: "Password",
+    passwordPh: "At least 8 characters",
+    passwordHint: "At least 8 characters",
+    submitLogin: "Sign in",
+    submitRegister: "Create account",
+    submitting: "Please wait...",
+    errorInvalidEmail: "Enter a valid email.",
+    errorWeakPassword: "Password must be at least 8 characters.",
+    errorEmailTaken: "This email is already registered. Try to sign in.",
+    errorBadCredentials: "Wrong email or password.",
+    errorRateLimited: "Too many attempts. Wait a minute and try again.",
+    errorDb: "Accounts are not available right now. Try again later.",
+    errorGeneric: "Something went wrong. Try again.",
+    logout: "Sign out",
+    dashboardTitle: "Your account",
+    dashboardSubtitle: "Contracts and invoices are saved for you.",
+    planLabel: "Plan",
+    planFree: "Free (Pro access is opened manually)",
+    contractsTitle: "Contracts",
+    invoicesTitle: "Invoices",
+    newContract: "New contract",
+    newInvoice: "New invoice",
+    emptyContracts: "No saved contracts yet. Create your first one.",
+    emptyInvoices: "No invoices yet. Create your first invoice.",
+    open: "Open",
+    delete: "Delete",
+    deleteConfirm: "Delete this item? This cannot be undone.",
+    colNumber: "Number",
+    colClient: "Client",
+    colAmount: "Amount",
+    colDate: "Date",
+    colDue: "Due date",
+    colStatus: "Status",
+    statusDraft: "Draft",
+    statusSent: "Sent",
+    statusPaid: "Paid",
+    backToAccount: "Back to account",
+    invoicesLink: "Invoices",
+    save: "Save to history",
+    saving: "Saving...",
+    saved: "Saved",
+    saveError: "Could not save. Try again.",
+    loginToSave: "Sign in to save to your account:",
+    login: "Sign in",
+  },
+  invoice: {
+    navLabel: "Invoices",
+    title: "Invoice builder",
+    subtitle:
+      "Create an invoice for your client. Print it, save it as PDF or keep it in your account.",
+    groupYou: "You",
+    groupClient: "Client",
+    groupInvoice: "Invoice",
+    groupItems: "Items",
+    freelancerName: "Your name or company",
+    freelancerDetails: "Your details (country, ID or company number)",
+    clientName: "Client name or company",
+    clientDetails: "Client details (address, tax number)",
+    clientDetailsPh: "For example: 1200 Market St, San Francisco, CA",
+    number: "Invoice number",
+    issueDate: "Issue date",
+    dueDate: "Due date",
+    currency: "Currency",
+    status: "Status",
+    statusDraft: "Draft",
+    statusSent: "Sent",
+    statusPaid: "Paid",
+    itemDesc: "Description",
+    itemDescPh: "For example: Landing page design",
+    qty: "Qty",
+    price: "Price",
+    addItem: "Add item",
+    removeItem: "Remove",
+    paymentDetails: "Payment details",
+    paymentDetailsPh: "Bank name, account number, SWIFT, Wise or PayPal email",
+    notes: "Notes",
+    notesPh: "For example: Payment for the project under the contract dated ...",
+    total: "Total due",
+    save: "Save to history",
+    saving: "Saving...",
+    saved: "Saved",
+    saveError: "Could not save. Try again.",
+    loginToSave: "Sign in to keep invoices in your account:",
+    login: "Sign in",
+    download: "Download HTML",
+    print: "Print / Save PDF",
+    copy: "Copy text",
+    copied: "Copied",
+    reset: "Reset",
+    savedNote:
+      "A saved invoice is stored in your account. A new draft is not saved in the browser.",
   },
   builder: {
     title: "Contract builder",
@@ -359,6 +562,7 @@ const ru: Dict = {
     faq: "Вопросы",
     builder: "Конструктор контрактов",
     cta: "Создать контракт",
+    account: "Кабинет",
   },
   hero: {
     badge: "Для фрилансеров СНГ и Казахстана",
@@ -422,7 +626,7 @@ const ru: Dict = {
       },
       {
         title: "Данные остаются у вас",
-        text: "Эта версия работает в браузере. Данные клиента не отправляются на сервер.",
+        text: "Без аккаунта конструктор работает в браузере. Данные клиента не отправляются на сервер.",
       },
       {
         title: "Бесплатный старт",
@@ -535,7 +739,7 @@ const ru: Dict = {
       },
       {
         q: "Мои данные в безопасности?",
-        a: "В этой версии конструктор работает полностью в вашем браузере. Данные контракта не отправляются на сервер.",
+        a: "Без аккаунта конструктор работает полностью в вашем браузере, данные не отправляются на сервер. С аккаунтом контракты и счета хранятся в вашей личной истории и видны только вам.",
       },
     ],
   },
@@ -547,7 +751,110 @@ const ru: Dict = {
   footer: {
     tagline: "Многоязычные контракты для фрилансеров СНГ и Казахстана.",
     rights: "Все права защищены.",
-    note: "Версия MVP. Оплата и аккаунты скоро появятся.",
+    note: "Аккаунты, история контрактов и счета уже работают.",
+  },
+  account: {
+    loginTitle: "Вход в кабинет",
+    loginSubtitle: "Здесь хранятся ваши контракты и счета.",
+    registerTitle: "Создайте бесплатный аккаунт",
+    registerSubtitle:
+      "Сохраняйте контракты и счета и возвращайтесь к ним в любой момент.",
+    tabLogin: "Вход",
+    tabRegister: "Регистрация",
+    email: "Email",
+    emailPh: "you@example.com",
+    password: "Пароль",
+    passwordPh: "Минимум 8 символов",
+    passwordHint: "Минимум 8 символов",
+    submitLogin: "Войти",
+    submitRegister: "Создать аккаунт",
+    submitting: "Подождите...",
+    errorInvalidEmail: "Введите правильный email.",
+    errorWeakPassword: "Пароль должен быть не короче 8 символов.",
+    errorEmailTaken: "Этот email уже зарегистрирован. Попробуйте войти.",
+    errorBadCredentials: "Неверный email или пароль.",
+    errorRateLimited: "Слишком много попыток. Подождите минуту и попробуйте снова.",
+    errorDb: "Аккаунты сейчас недоступны. Попробуйте позже.",
+    errorGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
+    logout: "Выйти",
+    dashboardTitle: "Ваш кабинет",
+    dashboardSubtitle: "Контракты и счета сохраняются здесь.",
+    planLabel: "Тариф",
+    planFree: "Free (Pro включаем вручную)",
+    contractsTitle: "Контракты",
+    invoicesTitle: "Счета",
+    newContract: "Новый контракт",
+    newInvoice: "Новый счёт",
+    emptyContracts: "Сохранённых контрактов пока нет. Создайте первый.",
+    emptyInvoices: "Счетов пока нет. Создайте первый счёт.",
+    open: "Открыть",
+    delete: "Удалить",
+    deleteConfirm: "Удалить эту запись? Отменить будет нельзя.",
+    colNumber: "Номер",
+    colClient: "Клиент",
+    colAmount: "Сумма",
+    colDate: "Дата",
+    colDue: "Оплатить до",
+    colStatus: "Статус",
+    statusDraft: "Черновик",
+    statusSent: "Отправлен",
+    statusPaid: "Оплачен",
+    backToAccount: "В кабинет",
+    invoicesLink: "Счета",
+    save: "Сохранить в историю",
+    saving: "Сохраняем...",
+    saved: "Сохранено",
+    saveError: "Не удалось сохранить. Попробуйте ещё раз.",
+    loginToSave: "Войдите, чтобы сохранять в кабинете:",
+    login: "Войти",
+  },
+  invoice: {
+    navLabel: "Счета",
+    title: "Конструктор счетов",
+    subtitle:
+      "Создайте счёт для клиента. Распечатайте, сохраните в PDF или оставьте в кабинете.",
+    groupYou: "Вы",
+    groupClient: "Клиент",
+    groupInvoice: "Счёт",
+    groupItems: "Позиции",
+    freelancerName: "Ваше имя или компания",
+    freelancerDetails: "Ваши реквизиты (страна, ИИН или номер компании)",
+    clientName: "Имя или компания клиента",
+    clientDetails: "Реквизиты клиента (адрес, налоговый номер)",
+    clientDetailsPh: "Например: 1200 Market St, San Francisco, CA",
+    number: "Номер счёта",
+    issueDate: "Дата счёта",
+    dueDate: "Оплатить до",
+    currency: "Валюта",
+    status: "Статус",
+    statusDraft: "Черновик",
+    statusSent: "Отправлен",
+    statusPaid: "Оплачен",
+    itemDesc: "Описание",
+    itemDescPh: "Например: Дизайн лендинга",
+    qty: "Кол-во",
+    price: "Цена",
+    addItem: "Добавить позицию",
+    removeItem: "Удалить",
+    paymentDetails: "Реквизиты для оплаты",
+    paymentDetailsPh:
+      "Банк, номер счёта, SWIFT, Wise или PayPal email",
+    notes: "Примечания",
+    notesPh: "Например: Оплата за проект по договору от ...",
+    total: "Итого к оплате",
+    save: "Сохранить в историю",
+    saving: "Сохраняем...",
+    saved: "Сохранено",
+    saveError: "Не удалось сохранить. Попробуйте ещё раз.",
+    loginToSave: "Войдите, чтобы счёт сохранился в кабинете:",
+    login: "Войти",
+    download: "Скачать HTML",
+    print: "Печать / PDF",
+    copy: "Копировать текст",
+    copied: "Скопировано",
+    reset: "Сбросить",
+    savedNote:
+      "Сохранённый счёт хранится в кабинете. Новый черновик в браузере не сохраняется.",
   },
   builder: {
     title: "Конструктор контрактов",
@@ -604,6 +911,7 @@ const kk: Dict = {
     faq: "Сұрақтар",
     builder: "Шартнома құрастыру",
     cta: "Шартнома жасау",
+    account: "Тіркелгі",
   },
   hero: {
     badge: "ТМД және Қазақстан фрилансерлері үшін",
@@ -667,7 +975,7 @@ const kk: Dict = {
       },
       {
         title: "Деректеріңіз сізде қалады",
-        text: "Бұл нұсқа браузерде жұмыс істейді. Клиент деректері серверге жіберілмейді.",
+        text: "Аккаунтсыз құрастырушы браузерде жұмыс істейді. Клиент деректері серверге жіберілмейді.",
       },
       {
         title: "Тегін бастау",
@@ -780,7 +1088,7 @@ const kk: Dict = {
       },
       {
         q: "Деректерім қауіпсіз бе?",
-        a: "Бұл нұсқада құрастырушы толықтай браузерде жұмыс істейді. Шартнома деректері серверге жіберілмейді.",
+        a: "Аккаунтсыз құрастырушы толықтай браузерде жұмыс істейді, деректер серверге жіберілмейді. Аккаунтпен шартномалар мен шоттар жеке тарихыңызда сақталады және оларды тек сіз көресіз.",
       },
     ],
   },
@@ -792,7 +1100,110 @@ const kk: Dict = {
   footer: {
     tagline: "ТМД және Қазақстан фрилансерлері үшін көптілді шартномалар.",
     rights: "Барлық құқықтар қорғалған.",
-    note: "MVP нұсқасы. Төлемдер мен тіркелу жақын арада.",
+    note: "Аккаунттар, шартнома тарихы және шоттар жұмыс істейді.",
+  },
+  account: {
+    loginTitle: "Кабинетке кіру",
+    loginSubtitle: "Мұнда сіздің шартномаларыңыз бен шоттарыңыз сақталады.",
+    registerTitle: "Тегін аккаунт жасаңыз",
+    registerSubtitle:
+      "Шартномалар мен шоттарды сақтап, кез келген уақытта қайта оралыңыз.",
+    tabLogin: "Кіру",
+    tabRegister: "Тіркелу",
+    email: "Email",
+    emailPh: "you@example.com",
+    password: "Құпиясөз",
+    passwordPh: "Кемінде 8 таңба",
+    passwordHint: "Кемінде 8 таңба",
+    submitLogin: "Кіру",
+    submitRegister: "Аккаунт жасау",
+    submitting: "Күте тұрыңыз...",
+    errorInvalidEmail: "Дұрыс email енгізіңіз.",
+    errorWeakPassword: "Құпиясөз кемінде 8 таңба болуы керек.",
+    errorEmailTaken: "Бұл email тіркелген. Кіруге тырысыңыз.",
+    errorBadCredentials: "Email немесе құпиясөз қате.",
+    errorRateLimited: "Әрекет тым көп. Бір минут күтіп, қайталаңыз.",
+    errorDb: "Аккаунттар қазір қолжетімсіз. Кейінірек қайталаңыз.",
+    errorGeneric: "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
+    logout: "Шығу",
+    dashboardTitle: "Сіздің кабинетіңіз",
+    dashboardSubtitle: "Шартномалар мен шоттар осында сақталады.",
+    planLabel: "Тариф",
+    planFree: "Free (Pro қолмен қосылады)",
+    contractsTitle: "Шартномалар",
+    invoicesTitle: "Шот-фактуралар",
+    newContract: "Жаңа шартнома",
+    newInvoice: "Жаңа шот",
+    emptyContracts: "Әзірге сақталған шартнома жоқ. Біріншісін жасаңыз.",
+    emptyInvoices: "Әзірге шот жоқ. Бірінші шотты жасаңыз.",
+    open: "Ашу",
+    delete: "Жою",
+    deleteConfirm: "Осы жазбаны жою керек пе? Бұны қайтару мүмкін емес.",
+    colNumber: "Нөмірі",
+    colClient: "Клиент",
+    colAmount: "Сомасы",
+    colDate: "Күні",
+    colDue: "Төлеу мерзімі",
+    colStatus: "Мәртебесі",
+    statusDraft: "Жоба",
+    statusSent: "Жіберілді",
+    statusPaid: "Төленді",
+    backToAccount: "Кабинетке",
+    invoicesLink: "Шот-фактуралар",
+    save: "Тарихқа сақтау",
+    saving: "Сақталуда...",
+    saved: "Сақталды",
+    saveError: "Сақтау мүмкін болмады. Қайталаңыз.",
+    loginToSave: "Кабинетте сақтау үшін кіріңіз:",
+    login: "Кіру",
+  },
+  invoice: {
+    navLabel: "Шот-фактуралар",
+    title: "Шот-фактура құрастырушы",
+    subtitle:
+      "Клиентке шот жасаңыз. Басып шығарыңыз, PDF етіп сақтаңыз немесе кабинетте сақтаңыз.",
+    groupYou: "Сіз",
+    groupClient: "Клиент",
+    groupInvoice: "Шот",
+    groupItems: "Тармақтар",
+    freelancerName: "Сіздің атыңыз немесе компанияңыз",
+    freelancerDetails: "Деректеріңіз (ел, ЖСН немесе компания нөмірі)",
+    clientName: "Клиенттің аты немесе компаниясы",
+    clientDetails: "Клиент деректері (мекенжай, салық нөмірі)",
+    clientDetailsPh: "Мысалы: Алматы қ., Абай даңғылы, 10",
+    number: "Шот нөмірі",
+    issueDate: "Шот күні",
+    dueDate: "Төлеу мерзімі",
+    currency: "Валюта",
+    status: "Мәртебесі",
+    statusDraft: "Жоба",
+    statusSent: "Жіберілді",
+    statusPaid: "Төленді",
+    itemDesc: "Сипаттама",
+    itemDescPh: "Мысалы: Лендинг дизайны",
+    qty: "Саны",
+    price: "Бағасы",
+    addItem: "Тармақ қосу",
+    removeItem: "Жою",
+    paymentDetails: "Төлем деректемелері",
+    paymentDetailsPh:
+      "Банк атауы, шот нөмірі, SWIFT, Wise немесе PayPal email",
+    notes: "Ескертпелер",
+    notesPh: "Мысалы: Келісімшарт бойынша жоба үшін төлем",
+    total: "Төленуге тиіс",
+    save: "Тарихқа сақтау",
+    saving: "Сақталуда...",
+    saved: "Сақталды",
+    saveError: "Сақтау мүмкін болмады. Қайталаңыз.",
+    loginToSave: "Шоттарды кабинетте сақтау үшін кіріңіз:",
+    login: "Кіру",
+    download: "HTML жүктеу",
+    print: "Басып шығару / PDF",
+    copy: "Мәтінді көшіру",
+    copied: "Көшірілді",
+    reset: "Тазарту",
+    savedNote:
+      "Сақталған шот кабинетте сақталады. Жаңа жоба браузерде сақталмайды.",
   },
   builder: {
     title: "Шартнома құрастырушы",

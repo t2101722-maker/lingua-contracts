@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   buildContract,
   contractToHtml,
@@ -23,6 +24,14 @@ const CURRENCIES = ["USD", "EUR", "GBP", "KZT", "RUB"];
 const inputCls =
   "w-full rounded-lg border border-rule bg-white px-3 py-2 text-sm text-ink placeholder-ink-faint/70 outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/20";
 const labelCls = "mb-1.5 block text-xs font-medium text-ink-soft";
+
+type InitialContract = {
+  id: string;
+  locale: Locale;
+  input: ContractInput;
+};
+
+type SaveState = "idle" | "saving" | "saved" | "error" | "auth";
 
 function isoPlus(days: number): string {
   const d = new Date();
@@ -47,24 +56,41 @@ function sample(locale: Locale): ContractInput {
   };
 }
 
-export default function ContractBuilder({ locale }: { locale: Locale }) {
+export default function ContractBuilder({
+  locale,
+  isSignedIn = false,
+  initial = null,
+}: {
+  locale: Locale;
+  isSignedIn?: boolean;
+  initial?: InitialContract | null;
+}) {
   const t = getDict(locale).builder;
+  const acc = getDict(locale).account;
 
-  const [input, setInput] = useState<ContractInput>(() => sample(locale));
+  const [input, setInput] = useState<ContractInput>(() =>
+    initial ? { ...sample(locale), ...initial.input } : sample(locale)
+  );
   const [ready, setReady] = useState(false);
-  const [previewLocale, setPreviewLocale] = useState<Locale>(locale);
+  const [previewLocale, setPreviewLocale] = useState<Locale>(
+    initial?.locale ?? locale
+  );
   const [copied, setCopied] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(initial?.id ?? null);
+  const [saveState, setSaveState] = useState<SaveState>("idle");
 
-  // Load a saved draft from the browser.
+  // Load a saved draft from the browser (only for a brand new contract).
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as Partial<ContractInput>;
-        setInput({ ...sample(locale), ...saved });
+    if (!initial) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw) as Partial<ContractInput>;
+          setInput({ ...sample(locale), ...saved });
+        }
+      } catch {
+        // ignore broken drafts
       }
-    } catch {
-      // ignore broken drafts
     }
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -72,13 +98,13 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
 
   // Save the draft on every change.
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || initial) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(input));
     } catch {
       // storage may be unavailable
     }
-  }, [input, ready]);
+  }, [input, ready, initial]);
 
   const doc = useMemo(
     () => buildContract(previewLocale, input),
@@ -87,6 +113,7 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
 
   function update<K extends keyof ContractInput>(key: K, value: ContractInput[K]) {
     setInput((prev) => ({ ...prev, [key]: value }));
+    if (saveState === "saved" || saveState === "error") setSaveState("idle");
   }
 
   function download() {
@@ -124,6 +151,38 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
       // ignore
     }
     setInput(sample(locale));
+    setSaveState("idle");
+  }
+
+  async function save() {
+    if (!isSignedIn && !savedId) {
+      setSaveState("auth");
+      return;
+    }
+    setSaveState("saving");
+    try {
+      const url = savedId ? `/api/contracts/${savedId}` : "/api/contracts";
+      const res = await fetch(url, {
+        method: savedId ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ locale: previewLocale, input }),
+      });
+      if (res.status === 401) {
+        setSaveState("auth");
+        return;
+      }
+      if (!res.ok) {
+        setSaveState("error");
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as {
+        contract?: { id?: string };
+      };
+      if (data.contract?.id) setSavedId(data.contract.id);
+      setSaveState("saved");
+    } catch {
+      setSaveState("error");
+    }
   }
 
   return (
@@ -354,9 +413,21 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={download}
-              className="min-h-[38px] rounded-full bg-ink px-4 py-2 text-xs font-medium text-paper transition-colors duration-150 hover:bg-accent"
+              className="min-h-[38px] rounded-full border border-rule bg-white px-4 py-2 text-xs font-medium text-ink-soft transition-colors duration-150 hover:border-ink/25 hover:text-ink"
             >
               {t.download}
+            </button>
+            <button
+              type="button"
+              onClick={save}
+              disabled={saveState === "saving"}
+              className="min-h-[38px] rounded-full bg-ink px-4 py-2 text-xs font-medium text-paper transition-colors duration-150 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {saveState === "saving"
+                ? acc.saving
+                : saveState === "saved"
+                  ? acc.saved
+                  : acc.save}
             </button>
             <button
               type="button"
@@ -366,6 +437,38 @@ export default function ContractBuilder({ locale }: { locale: Locale }) {
               {t.reset}
             </button>
           </div>
+        </div>
+
+        <div className="no-print mb-4 min-h-[20px] text-xs">
+          {saveState === "saved" && (
+            <span className="inline-flex items-center gap-2 text-emerald-700">
+              {acc.saved}
+              {isSignedIn && (
+                <Link
+                  href={`/${locale}/dashboard`}
+                  className="font-medium underline underline-offset-2 hover:text-ink"
+                >
+                  {acc.backToAccount}
+                </Link>
+              )}
+            </span>
+          )}
+          {saveState === "error" && (
+            <span role="alert" className="text-red-700">
+              {acc.saveError}
+            </span>
+          )}
+          {saveState === "auth" && (
+            <span className="text-ink-soft">
+              {acc.loginToSave}{" "}
+              <Link
+                href={`/${locale}/login`}
+                className="font-medium text-accent underline underline-offset-2"
+              >
+                {acc.login}
+              </Link>
+            </span>
+          )}
         </div>
 
         {ready ? (

@@ -1,29 +1,35 @@
 # LinguaContracts
 
-Multilingual contract builder for freelancers in the CIS and Kazakhstan who work with clients from the USA and Europe.
+Multilingual contract and invoice builder for freelancers in the CIS and Kazakhstan who work with clients from the USA and Europe.
 
-**MVP (current version):** landing page in 3 languages (EN / RU / KK) and a working contract builder that generates a service agreement in all three languages, with download, print / PDF and copy.
+**Current version:** landing page in 3 languages (EN / RU / KK), contract builder, invoice builder, accounts with contract and invoice history.
 
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS
-- No backend required for the MVP: the draft is saved in `localStorage`
+- Neon serverless Postgres (`@neondatabase/serverless`) for accounts, history and Pro requests
+- Own email + password auth: scrypt password hashes, random session token in an http-only cookie
 - Languages: `/en`, `/ru`, `/kk`
 
 ## Run locally
 
 ```bash
 npm install
+echo "DATABASE_URL=postgresql://..." > .env.local
 npm run dev
 ```
 
 Open http://localhost:3000 — you will be redirected to `/ru`.
+Tables are created automatically on the first request.
 
 Pages:
 
-- `/ru`, `/en`, `/kk` — landing page (hero, problem, features, steps, pricing, FAQ)
-- `/ru/builder`, `/en/builder`, `/kk/builder` — contract builder
+- `/ru`, `/en`, `/kk` — landing page
+- `/ru/builder`, `/en/builder`, `/kk/builder` — contract builder (`?contract=<id>` opens a saved one)
+- `/ru/invoices`, `/en/invoices`, `/kk/invoices` — invoice builder (`?invoice=<id>` opens a saved one)
+- `/ru/login` — sign in / create account
+- `/ru/dashboard` — account: contract and invoice history
 
 ## Project structure
 
@@ -32,31 +38,54 @@ app/
   layout.tsx               root layout
   page.tsx                 redirect to /ru
   globals.css              styles + print rules
+  api/
+    auth/{register,login,logout}   session API
+    contracts/[id]                 contract history API
+    invoices/[id]                  invoice history API
+    pro-request                    saves Pro email requests
   [locale]/
     layout.tsx             locale check + SEO metadata
     page.tsx               landing page
     builder/page.tsx       contract builder page
+    invoices/page.tsx      invoice builder page
+    login/page.tsx         sign in / register
+    dashboard/page.tsx     account + history
 components/
-  Header.tsx               sticky nav + language switcher
-  Footer.tsx
-  Icons.tsx                inline SVG icons
-  ContractBuilder.tsx      form + live preview + download / print / copy
+  Header.tsx, Footer.tsx, Icons.tsx
+  ContractBuilder.tsx      contract form + preview + save
+  InvoiceBuilder.tsx       invoice form + preview + save
+  AuthForm.tsx, LogoutButton.tsx, DeleteButton.tsx
+  ProSignup.tsx
 lib/
   i18n.ts                  EN / RU / KK dictionary and metadata
   contract.ts              contract generator (text, HTML, plain text)
+  invoice.ts               invoice generator (text, HTML, plain text)
+  db.ts                    Neon client + automatic schema
+  auth.ts                  password hashing, sessions, current user
+  validate.ts              input cleaning
+  rateLimit.ts             in-memory limit for login/register
 ```
+
+## Environment variables
+
+| Name | What it is |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string (project → Connection Details) |
+
+Set it in Vercel → Project → Settings → Environment Variables (Production and Preview).
 
 ## Security
 
-- The MVP has no backend, no database and no accounts. It has no API keys or secrets to hide: there is nothing in this repository to steal.
-- Contract data stays in the user's browser (`localStorage`) and is never sent anywhere.
+- Secrets stay in hosting environment variables, never in the repository.
+- Passwords are stored as scrypt hashes with a random salt; session cookies are http-only, same-site and Secure in production.
+- Every history query is limited by the session user id, so one user cannot read another user's contracts or invoices.
+- Login and register are rate limited.
+- Contract and invoice data is validated and cut to a fixed length on the server.
 - Security headers (CSP, frame protection, no-sniff, HSTS) are set in `next.config.ts`.
-- When payments and accounts are added: keep all secrets in hosting environment variables, never in the repository.
-- DDoS protection is done by the hosting or a CDN in front of the site, not by app code.
+- Without an account the builders work fully in the browser (`localStorage`) and do not send data anywhere.
 
 ## Roadmap
 
 1. Payments (Stripe / local methods for the CIS and Kazakhstan) — Pro $29/mo, Business $49/mo.
-2. Accounts + cloud storage of contracts.
-3. Invoices and contract history.
-4. Email templates and referral program.
+2. Custom domain.
+3. Email templates and referral program.

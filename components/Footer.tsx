@@ -39,6 +39,16 @@ export default function Footer({
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/invoices`} className="hover:text-ink">
+                  {d.invoice.navLabel}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/dashboard`} className="hover:text-ink">
+                  {d.nav.account}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}#features`} className="hover:text-ink">
                   {d.nav.features}
                 </Link>

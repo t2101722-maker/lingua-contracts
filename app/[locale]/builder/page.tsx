@@ -2,16 +2,55 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContractBuilder from "@/components/ContractBuilder";
-import { getDict, isLocale } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/auth";
+import { ensureSchema, getDb } from "@/lib/db";
+import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import type { ContractInput } from "@/lib/contract";
+import { UUID_RE } from "@/lib/validate";
+
+export const dynamic = "force-dynamic";
 
 export default async function BuilderPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ contract?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = getDict(locale);
+
+  const user = await getCurrentUser();
+  const sp = await searchParams;
+  let initial: {
+    id: string;
+    locale: Locale;
+    input: ContractInput;
+  } | null = null;
+
+  if (user && typeof sp.contract === "string" && UUID_RE.test(sp.contract)) {
+    try {
+      await ensureSchema();
+      const sql = getDb();
+      const rows = (await sql`
+        SELECT id::text AS id, locale, data
+        FROM contracts
+        WHERE id = ${sp.contract} AND user_id = ${user.id}
+        LIMIT 1
+      `) as unknown as Array<{ id: string; locale: string; data: ContractInput }>;
+      const row = rows[0];
+      if (row) {
+        initial = {
+          id: row.id,
+          locale: isLocale(row.locale) ? row.locale : locale,
+          input: row.data,
+        };
+      }
+    } catch {
+      // start with an empty contract if the database is not ready
+    }
+  }
 
   return (
     <div className="min-h-screen">
@@ -29,7 +68,11 @@ export default async function BuilderPage({
             {d.builder.subtitle}
           </p>
           <div className="mt-9">
-            <ContractBuilder locale={locale} />
+            <ContractBuilder
+              locale={locale}
+              isSignedIn={Boolean(user)}
+              initial={initial}
+            />
           </div>
         </div>
       </main>

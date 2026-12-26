@@ -23,20 +23,33 @@ export default function ProSignup({ locale }: { locale: Locale }) {
     }
     setStatus("sending");
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          email: value,
-          _subject: "LinguaContracts Pro request",
-          _template: "table",
-          message: `Pro request from ${value} (language: ${locale})`,
-        }),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      // Send the request to FormSubmit (email) and to the site database (backup).
+      // One working channel is enough.
+      const [formOk, dbOk] = await Promise.all([
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            email: value,
+            _subject: "LinguaContracts Pro request",
+            _template: "table",
+            message: `Pro request from ${value} (language: ${locale})`,
+          }),
+        })
+          .then((res) => res.ok)
+          .catch(() => false),
+        fetch("/api/pro-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: value, locale }),
+        })
+          .then((res) => res.ok)
+          .catch(() => false),
+      ]);
+      if (!formOk && !dbOk) throw new Error("Request failed");
       setStatus("success");
       setEmail("");
     } catch {

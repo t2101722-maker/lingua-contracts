@@ -24,7 +24,7 @@ export default function Header({
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink font-serif text-[13px] font-semibold leading-none text-paper">
             LC
           </span>
-          <span className="text-[15px] font-semibold tracking-[-0.02em]">
+          <span className="hidden text-[15px] font-semibold tracking-[-0.02em] min-[420px]:inline">
             LinguaContracts
           </span>
         </Link>
@@ -78,8 +78,14 @@ export default function Header({
             ))}
           </div>
           <Link
+            href={`/${locale}/dashboard`}
+            className="inline-flex items-center rounded-full border border-rule bg-white px-3 py-2 text-[13px] font-medium text-ink-soft transition-colors duration-150 hover:border-ink/25 hover:text-ink sm:px-4"
+          >
+            {nav.account}
+          </Link>
+          <Link
             href={`/${locale}/builder`}
-            className="hidden items-center rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition-colors duration-150 hover:bg-accent sm:inline-flex"
+            className="hidden items-center rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition-colors duration-150 hover:bg-accent lg:inline-flex"
           >
             {nav.cta}
           </Link>
