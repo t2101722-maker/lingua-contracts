@@ -10,6 +10,7 @@ import {
   type PaymentTerms,
 } from "@/lib/contract";
 import { getDict, type Locale } from "@/lib/i18n";
+import type { PackPrefill } from "@/lib/pack";
 
 const STORAGE_KEY = "lingua-contracts-builder-v1";
 
@@ -30,6 +31,8 @@ type InitialContract = {
   locale: Locale;
   input: ContractInput;
 };
+
+export type { PackPrefill };
 
 type SaveState = "idle" | "saving" | "saved" | "error" | "auth" | "limit";
 
@@ -60,17 +63,36 @@ export default function ContractBuilder({
   locale,
   isSignedIn = false,
   initial = null,
+  prefill = null,
 }: {
   locale: Locale;
   isSignedIn?: boolean;
   initial?: InitialContract | null;
+  prefill?: PackPrefill | null;
 }) {
   const t = getDict(locale).builder;
   const acc = getDict(locale).account;
 
-  const [input, setInput] = useState<ContractInput>(() =>
-    initial ? { ...sample(locale), ...initial.input } : sample(locale)
-  );
+  const [input, setInput] = useState<ContractInput>(() => {
+    const base = initial ? { ...sample(locale), ...initial.input } : sample(locale);
+    if (prefill) {
+      return {
+        ...base,
+        ...(prefill.freelancerName ? { freelancerName: prefill.freelancerName } : {}),
+        ...(prefill.freelancerDetails ? { freelancerDetails: prefill.freelancerDetails } : {}),
+        ...(prefill.clientName ? { clientName: prefill.clientName } : {}),
+        ...(prefill.clientCountry ? { clientCountry: prefill.clientCountry } : {}),
+        ...(prefill.service ? { service: prefill.service } : {}),
+        ...(prefill.amount ? { amount: prefill.amount } : {}),
+        ...(prefill.currency ? { currency: prefill.currency } : {}),
+        ...(prefill.startDate ? { startDate: prefill.startDate } : {}),
+        ...(prefill.deadline ? { deadline: prefill.deadline } : {}),
+        ...(prefill.governingLaw ? { governingLaw: prefill.governingLaw } : {}),
+        ...(prefill.paymentTerms ? { paymentTerms: prefill.paymentTerms as ContractInput["paymentTerms"] } : {}),
+      };
+    }
+    return base;
+  });
   const [ready, setReady] = useState(false);
   const [previewLocale, setPreviewLocale] = useState<Locale>(
     initial?.locale ?? locale
@@ -81,7 +103,7 @@ export default function ContractBuilder({
 
   // Load a saved draft from the browser (only for a brand new contract).
   useEffect(() => {
-    if (!initial) {
+    if (!initial && !prefill) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -98,7 +120,7 @@ export default function ContractBuilder({
 
   // Save the draft on every change.
   useEffect(() => {
-    if (!ready || initial) return;
+    if (!ready || initial || prefill) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(input));
     } catch {

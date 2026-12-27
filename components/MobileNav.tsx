@@ -112,6 +112,13 @@ export default function MobileNav({
               {nav.faq}
             </a>
             <Link
+              href={`/${locale}/pack`}
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 hover:bg-paper-deep hover:text-ink"
+            >
+              {locale === "ru" ? "Пакет документов" : locale === "kk" ? "Құжаттар пакеті" : "Document pack"}
+            </Link>
+            <Link
               href={`/${locale}/builder`}
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2 hover:bg-paper-deep hover:text-ink"

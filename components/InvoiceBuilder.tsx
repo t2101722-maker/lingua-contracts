@@ -12,6 +12,7 @@ import {
   type InvoiceStatus,
 } from "@/lib/invoice";
 import { getDict, type Locale } from "@/lib/i18n";
+import type { PackPrefill } from "@/lib/pack";
 
 const LANGS: { code: Locale; label: string }[] = [
   { code: "en", label: "EN" },
@@ -55,17 +56,34 @@ export default function InvoiceBuilder({
   locale,
   isSignedIn = false,
   initial = null,
+  prefill = null,
 }: {
   locale: Locale;
   isSignedIn?: boolean;
   initial?: InitialInvoice | null;
+  prefill?: PackPrefill | null;
 }) {
   const t = getDict(locale).invoice;
   const acc = getDict(locale).account;
 
-  const [input, setInput] = useState<InvoiceInput>(() =>
-    initial ? { ...sampleInvoice(locale), ...initial.input } : sampleInvoice(locale)
-  );
+  const [input, setInput] = useState<InvoiceInput>(() => {
+    const base = initial ? { ...sampleInvoice(locale), ...initial.input } : sampleInvoice(locale);
+    if (prefill) {
+      const items = prefill.service
+        ? [{ description: prefill.service, qty: "1", price: prefill.amount || "" }]
+        : base.items;
+      return {
+        ...base,
+        ...(prefill.freelancerName ? { freelancerName: prefill.freelancerName } : {}),
+        ...(prefill.freelancerDetails ? { freelancerDetails: prefill.freelancerDetails } : {}),
+        ...(prefill.clientName ? { clientName: prefill.clientName } : {}),
+        ...(prefill.clientDetails ? { clientDetails: prefill.clientDetails } : {}),
+        ...(prefill.currency ? { currency: prefill.currency } : {}),
+        items,
+      };
+    }
+    return base;
+  });
   const [previewLocale, setPreviewLocale] = useState<Locale>(
     initial?.locale ?? locale
   );

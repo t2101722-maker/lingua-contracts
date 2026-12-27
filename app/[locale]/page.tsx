@@ -89,6 +89,12 @@ export default async function LandingPage({
               >
                 {d.hero.ctaSecondary}
               </a>
+              <Link
+                href={`/${locale}/pack`}
+                className="inline-flex min-h-[46px] items-center rounded-full border border-rule bg-white/80 px-6 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:border-ink/30"
+              >
+                {locale === "ru" ? "Полный пакет документов" : locale === "kk" ? "Толық құжаттар пакеті" : "Full document pack"}
+              </Link>
             </div>
             <div className="mt-4 flex justify-center">
               <SiteTour t={d.tour} />

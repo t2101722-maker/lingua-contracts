@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import type { ContractInput } from "@/lib/contract";
+import type { PackPrefill } from "@/lib/pack";
 import { UUID_RE } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export default async function BuilderPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ contract?: string }>;
+  searchParams: Promise<{ contract?: string; pack?: string; fn?: string; fd?: string; cn?: string; cc?: string; sv?: string; am?: string; cur?: string; sd?: string; dl?: string; law?: string; pt?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -29,6 +30,21 @@ export default async function BuilderPage({
     locale: Locale;
     input: ContractInput;
   } | null = null;
+  const prefill: PackPrefill | null = sp.pack
+    ? {
+        freelancerName: sp.fn,
+        freelancerDetails: sp.fd,
+        clientName: sp.cn,
+        clientCountry: sp.cc,
+        service: sp.sv,
+        amount: sp.am,
+        currency: sp.cur,
+        startDate: sp.sd,
+        deadline: sp.dl,
+        governingLaw: sp.law,
+        paymentTerms: sp.pt,
+      }
+    : null;
 
   if (user && typeof sp.contract === "string" && UUID_RE.test(sp.contract)) {
     try {
@@ -74,6 +90,7 @@ export default async function BuilderPage({
               locale={locale}
               isSignedIn={Boolean(user)}
               initial={initial}
+              prefill={prefill}
             />
           </div>
         </div>

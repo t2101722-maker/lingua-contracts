@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ensureSchema, getDb } from "@/lib/db";
 import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import type { InvoiceInput } from "@/lib/invoice";
+import type { PackPrefill } from "@/lib/pack";
 import { UUID_RE } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export default async function InvoicesPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ invoice?: string }>;
+  searchParams: Promise<{ invoice?: string; pack?: string; fn?: string; fd?: string; cn?: string; cd?: string; sv?: string; am?: string; cur?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -29,6 +30,17 @@ export default async function InvoicesPage({
     locale: Locale;
     input: InvoiceInput;
   } | null = null;
+  const prefill: PackPrefill | null = sp.pack
+    ? {
+        freelancerName: sp.fn,
+        freelancerDetails: sp.fd,
+        clientName: sp.cn,
+        clientDetails: sp.cd,
+        service: sp.sv,
+        amount: sp.am,
+        currency: sp.cur,
+      }
+    : null;
 
   if (user && typeof sp.invoice === "string" && UUID_RE.test(sp.invoice)) {
     try {
@@ -74,6 +86,7 @@ export default async function InvoicesPage({
               locale={locale}
               isSignedIn={Boolean(user)}
               initial={initial}
+              prefill={prefill}
             />
           </div>
         </div>
