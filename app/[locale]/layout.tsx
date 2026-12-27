@@ -16,6 +16,9 @@ export async function generateMetadata({
   return {
     title: meta[locale].title,
     description: meta[locale].description,
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
   };
 }
 

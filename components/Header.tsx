@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileNav from "@/components/MobileNav";
 import { locales, type Dict, type Locale } from "@/lib/i18n";
 
 const langLabel: Record<Locale, string> = { en: "EN", ru: "RU", kk: "KK" };
@@ -24,7 +25,7 @@ export default function Header({
   ];
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-rule/80 bg-white/85 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-50 border-b border-rule/80 bg-white/85 backdrop-blur-xl relative">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-6">
         <Link
           href={`/${locale}`}
@@ -69,6 +70,7 @@ export default function Header({
         </nav>
 
         <div className="flex items-center gap-2">
+          <MobileNav locale={locale} nav={nav} base={base} />
           <div className="flex items-center rounded-full border border-rule bg-white p-0.5 text-[11px]">
             {locales.map((l) => (
               <Link

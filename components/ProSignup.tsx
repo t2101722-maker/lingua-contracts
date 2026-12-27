@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconCheck } from "@/components/Icons";
+import ProPayment from "@/components/ProPayment";
 import { getDict, type Locale } from "@/lib/i18n";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/t2101722@gmail.com";
@@ -138,6 +139,8 @@ export default function ProSignup({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+
+          <ProPayment locale={locale} />
         </div>
       </div>
     </section>
