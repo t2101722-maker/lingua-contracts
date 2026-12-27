@@ -1,8 +1,7 @@
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import LangSwitcher from "@/components/LangSwitcher";
 import { locales, type Dict, type Locale } from "@/lib/i18n";
-
-const langLabel: Record<Locale, string> = { en: "EN", ru: "RU", kk: "KK" };
 
 export type AppSection = "builder" | "invoices" | "dashboard";
 
@@ -71,23 +70,7 @@ export default function Header({
 
         <div className="flex items-center gap-2">
           <MobileNav locale={locale} nav={nav} base={base} />
-          <div className="flex items-center rounded-full border border-rule bg-white p-0.5 text-[11px]">
-            {locales.map((l) => (
-              <Link
-                key={l}
-                href={`/${l}${base}`}
-                aria-current={l === locale ? "true" : undefined}
-                className={
-                  "rounded-full px-2.5 py-1 font-medium transition-colors duration-150 " +
-                  (l === locale
-                    ? "bg-ink text-paper"
-                    : "text-ink-faint hover:text-ink")
-                }
-              >
-                {langLabel[l]}
-              </Link>
-            ))}
-          </div>
+          <LangSwitcher locale={locale} locales={locales} base={base} />
           {!section && (
             <Link
               href={`/${locale}/dashboard`}

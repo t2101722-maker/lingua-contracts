@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 import LogoutButton from "@/components/LogoutButton";
 import DeleteButton from "@/components/DeleteButton";
@@ -134,6 +135,7 @@ export default async function DashboardPage({
         <div className="relative mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
+              <Breadcrumbs locale={locale} current={t.dashboardTitle} />
               <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
                 {t.dashboardTitle}
               </h1>
@@ -351,7 +353,7 @@ export default async function DashboardPage({
           />
         </div>
       </main>
-      <Footer d={d} locale={locale} />
+      <Footer d={d} locale={locale} base="/dashboard" />
     </div>
   );
 }

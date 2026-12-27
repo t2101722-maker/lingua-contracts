@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 import InvoiceBuilder from "@/components/InvoiceBuilder";
 import { getCurrentUser } from "@/lib/auth";
@@ -61,6 +62,7 @@ export default async function InvoicesPage({
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
+          <Breadcrumbs locale={locale} current={d.invoice.title} />
           <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
             {d.invoice.title}
           </h1>
@@ -76,7 +78,7 @@ export default async function InvoicesPage({
           </div>
         </div>
       </main>
-      <Footer d={d} locale={locale} />
+      <Footer d={d} locale={locale} base="/invoices" />
     </div>
   );
 }

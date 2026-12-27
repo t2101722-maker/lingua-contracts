@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Dict, Locale } from "@/lib/i18n";
 
@@ -14,13 +14,40 @@ export default function MobileNav({
   base?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const anchor = (id: string) => (base ? `/${locale}#${id}` : `#${id}`);
+
+  useEffect(() => {
+    if (!open) return;
+    function onClick(e: MouseEvent) {
+      const target = e.target as Node;
+      if (
+        panelRef.current?.contains(target) ||
+        buttonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setOpen(false);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <div className="md:hidden">
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
+        aria-controls="mobile-menu"
         aria-label="Menu"
         onClick={() => setOpen((v) => !v)}
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-white text-ink transition-colors duration-150 hover:border-ink/25"
@@ -50,7 +77,11 @@ export default function MobileNav({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-16 z-40 border-b border-rule bg-white/95 px-5 py-4 shadow-lg backdrop-blur-xl sm:px-6">
+        <div
+          ref={panelRef}
+          id="mobile-menu"
+          className="absolute left-0 right-0 top-16 z-40 border-b border-rule bg-white/95 px-5 py-4 shadow-lg backdrop-blur-xl sm:px-6"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-1 text-[14px] text-ink-soft">
             <a
               href={anchor("features")}

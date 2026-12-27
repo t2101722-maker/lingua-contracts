@@ -6,9 +6,11 @@ const langLabel: Record<Locale, string> = { en: "EN", ru: "RU", kk: "KK" };
 export default function Footer({
   d,
   locale = "ru",
+  base = "",
 }: {
   d: Dict;
   locale?: Locale;
+  base?: string;
 }) {
   return (
     <footer className="no-print border-t border-rule bg-paper-deep">
@@ -113,7 +115,7 @@ export default function Footer({
               {locales.map((l) => (
                 <li key={l}>
                   <Link
-                    href={`/${l}`}
+                    href={`/${l}${base}`}
                     className={
                       "hover:text-ink " + (l === locale ? "text-ink" : "")
                     }
